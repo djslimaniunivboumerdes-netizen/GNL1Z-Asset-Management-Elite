@@ -6,16 +6,19 @@ import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "./GeoNavigation.css";
 import {
+  ArrowLeft,
   Building2,
+  Compass,
   Copy,
   FileDown,
-  Globe2,
   Layers3,
   Map as MapIcon,
+  MapPin,
   Moon,
   Mountain,
   Navigation,
   RotateCcw,
+  RotateCw,
   Satellite,
   Search,
   Share2,
@@ -26,10 +29,12 @@ import {
   ZoomIn,
   ZoomOut,
 } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { FacilityAssetDrawer, type FacilityPersistenceState } from "@/components/geo/FacilityAssetDrawer";
 import { createFacilityLandmarksLayer, type FacilityLandmarksMapLayer } from "@/components/geo/FacilityLandmarksLayer";
 import { useI18n } from "@/contexts/I18nContext";
+import { EQUIPMENT, getEquipmentByTag, type Equipment } from "@/data";
 import { copyToClipboard } from "@/lib/clipboard";
 import { isSupabaseConfigured } from "@/integrations/supabase/client";
 import {
@@ -53,9 +58,13 @@ import {
   type FacilityIntegrityStatus,
 } from "@/lib/facilityGeoJson";
 import {
+  DEFAULT_GEO_BEARING,
+  DEFAULT_GEO_PITCH,
   DEFAULT_GEO_ZOOM,
   GNL1Z_REFERENCE_POINT,
+  MAX_GEO_PITCH,
   MAX_GEO_ZOOM,
+  MIN_GEO_PITCH,
   MIN_GEO_ZOOM,
   formatCoordinatePair,
   geoViewQuery,
@@ -66,6 +75,14 @@ import {
   type GeoCoordinate,
   type GeoMapView,
 } from "@/lib/geoNavigation";
+import {
+  addGeoQuickNote,
+  geoQuickNoteTarget,
+  readGeoQuickNotes,
+  writeGeoQuickNotes,
+  type GeoQuickNote,
+  type GeoQuickNotesByTarget,
+} from "@/lib/geoQuickNotes";
 import {
   MAX_SURVEY_GEOJSON_BYTES,
   geoBoundsCenter,
@@ -134,10 +151,11 @@ const MAP_STYLE: StyleSpecification = {
       attribution: "Elevation: AWS Open Data Terrain Tiles",
     },
   },
+  glyphs: "https://basemaps.cartocdn.com/gl/fonts/{fontstack}/{range}.pbf",
   layers: [
-    { id: "basemap-street", type: "raster", source: "osm" },
+    { id: "basemap-street", type: "raster", source: "osm", layout: { visibility: "none" } },
     { id: "basemap-light", type: "raster", source: "cartoLight", layout: { visibility: "none" } },
-    { id: "basemap-dark", type: "raster", source: "cartoDark", layout: { visibility: "none" } },
+    { id: "basemap-dark", type: "raster", source: "cartoDark", layout: { visibility: "visible" } },
     { id: "basemap-voyager", type: "raster", source: "cartoVoyager", layout: { visibility: "none" } },
     { id: "basemap-satellite", type: "raster", source: "satellite", layout: { visibility: "none" } },
     { id: "basemap-topographic", type: "raster", source: "topographic", layout: { visibility: "none" } },
@@ -156,7 +174,7 @@ interface LocalFeatureSelection {
 
 const LOCAL_LAYER_IDS = ["local-survey-fill", "local-survey-line", "local-survey-point"] as const;
 const FACILITY_SOURCE_ID = "gnl1z-facility";
-const FACILITY_LAYER_IDS = ["gnl1z-extrusion", "gnl1z-line", "gnl1z-point"] as const;
+const FACILITY_LAYER_IDS = ["gnl1z-structures-3d", "gnl1z-pipeways", "gnl1z-equipment-points", "gnl1z-cad-labels"] as const;
 const FACILITY_CATEGORY_SWATCHES = {
   liquefaction: "#0f766e",
   storage: "#0284c7",
@@ -176,15 +194,12 @@ const FACILITY_CATEGORY_COLORS = [
 ] as const;
 
 type HeightSourceFilter = "all" | FacilityHeightSource;
-type BasemapLayout = "street" | "light" | "dark" | "voyager" | "satellite" | "topographic";
+type BasemapLayout = "light" | "dark" | "satellite";
 
 const BASEMAP_LAYOUTS: Array<{ id: BasemapLayout; en: string; fr: string; layerId: string; credit: string }> = [
-  { id: "street", en: "Street", fr: "Rues", layerId: "basemap-street", credit: "© OpenStreetMap contributors" },
-  { id: "light", en: "Light", fr: "Clair", layerId: "basemap-light", credit: "© OpenStreetMap contributors © CARTO" },
-  { id: "dark", en: "Dark", fr: "Sombre", layerId: "basemap-dark", credit: "© OpenStreetMap contributors © CARTO" },
-  { id: "voyager", en: "Voyager", fr: "Voyager", layerId: "basemap-voyager", credit: "© OpenStreetMap contributors © CARTO" },
-  { id: "satellite", en: "Satellite", fr: "Satellite", layerId: "basemap-satellite", credit: "Tiles © Esri and its imagery sources" },
-  { id: "topographic", en: "Topographic", fr: "Topographique", layerId: "basemap-topographic", credit: "© OpenStreetMap contributors · © OpenTopoMap" },
+  { id: "satellite", en: "Satellite imagery", fr: "Imagerie satellite", layerId: "basemap-satellite", credit: "Tiles © Esri, Maxar, Earthstar Geographics, and the GIS User Community" },
+  { id: "dark", en: "Dark engineering", fr: "Ingénierie sombre", layerId: "basemap-dark", credit: "© OpenStreetMap contributors © CARTO" },
+  { id: "light", en: "Blueprint / light", fr: "Plan / clair", layerId: "basemap-light", credit: "© OpenStreetMap contributors © CARTO" },
 ];
 
 function clearSurveyLayer(map: maplibregl.Map) {
@@ -196,6 +211,38 @@ function propertyLabel(value: unknown): string {
   if (typeof value === "string") return value.slice(0, 160);
   try { return JSON.stringify(value).slice(0, 160); }
   catch { return String(value).slice(0, 160); }
+}
+
+function searchEquipmentRegister(query: string): Equipment[] {
+  const normalized = query.trim().toLocaleLowerCase();
+  if (!normalized) return [];
+  const compactQuery = normalized.replace(/[\s._-]+/g, "");
+  return EQUIPMENT.map((equipment, order) => {
+    const tag = equipment.tag.toLocaleLowerCase();
+    const compactTag = tag.replace(/[\s._-]+/g, "");
+    const fields = [
+      equipment.tag,
+      equipment.name,
+      equipment.name_en ?? "",
+      equipment.name_fr ?? "",
+      equipment.type.name,
+      equipment.unit,
+      equipment.section,
+      equipment.notes ?? "",
+    ].map((value) => value.toLocaleLowerCase());
+    const matches = fields.some((value) => value.includes(normalized) || value.replace(/[\s._-]+/g, "").includes(compactQuery));
+    if (!matches) return null;
+    const score = compactTag === compactQuery ? 0 : tag.startsWith(normalized) ? 1 : fields[1].startsWith(normalized) ? 2 : 3;
+    return { equipment, order, score };
+  }).filter((entry): entry is { equipment: Equipment; order: number; score: number } => entry !== null)
+    .sort((left, right) => left.score - right.score || left.order - right.order)
+    .slice(0, 6)
+    .map((entry) => entry.equipment);
+}
+
+function findFacilityAssetById(features: FacilityAssetFeature[], assetId: string | null): FacilityAssetFeature | null {
+  if (!assetId) return null;
+  return features.find((feature) => feature.properties.asset_id.toLocaleLowerCase() === assetId.toLocaleLowerCase()) ?? null;
 }
 
 function markerElement(className: string, label: string): HTMLDivElement {
@@ -227,11 +274,20 @@ export default function GeoNavigation() {
   const [facilityData, setFacilityData] = useState<FacilityAssetCollection>(GNL1Z_FACILITY_GEOJSON);
   const [facilityLayerName, setFacilityLayerName] = useState<string | null>(null);
   const [facilityError, setFacilityError] = useState("");
-  const [selectedAsset, setSelectedAsset] = useState<FacilityAssetFeature | null>(null);
+  const [selectedAsset, setSelectedAsset] = useState<FacilityAssetFeature | null>(() =>
+    findFacilityAssetById(GNL1Z_FACILITY_GEOJSON.features as FacilityAssetFeature[], searchParams.get("asset") ?? searchParams.get("tag")),
+  );
+  const [selectedEquipment, setSelectedEquipment] = useState<Equipment | null>(() =>
+    getEquipmentByTag(searchParams.get("tag") ?? searchParams.get("asset") ?? "") ?? null,
+  );
   const [facility3dEnabled, setFacility3dEnabled] = useState(true);
+  const [pipewaysEnabled, setPipewaysEnabled] = useState(true);
+  const [equipmentPointsEnabled, setEquipmentPointsEnabled] = useState(true);
+  const [cadLabelsEnabled, setCadLabelsEnabled] = useState(true);
   const [heightSourceFilter, setHeightSourceFilter] = useState<HeightSourceFilter>("all");
-  const [basemapLayout, setBasemapLayout] = useState<BasemapLayout>("street");
+  const [basemapLayout, setBasemapLayout] = useState<BasemapLayout>("dark");
   const [layersPanelOpen, setLayersPanelOpen] = useState(false);
+  const [quickNotesByTarget, setQuickNotesByTarget] = useState<GeoQuickNotesByTarget>(() => readGeoQuickNotes());
   const [persistenceState, setPersistenceState] = useState<FacilityPersistenceState>(isSupabaseConfigured ? "loading" : "offline");
   const [remoteAssetIds, setRemoteAssetIds] = useState<Set<string>>(new Set());
   const [inspectionNotes, setInspectionNotes] = useState<FacilityInspectionNote[]>([]);
@@ -251,10 +307,22 @@ export default function GeoNavigation() {
       : [],
     [facilityData, searchValue],
   );
+  const equipmentSearchResults = useMemo(
+    () => searchValue.trim() && !parseCoordinateInput(searchValue) ? searchEquipmentRegister(searchValue) : [],
+    [searchValue],
+  );
   const selectedAssetForDrawer = selectedAsset
     ? (facilityData.features as FacilityAssetFeature[]).find((feature) => feature.properties.asset_id === selectedAsset.properties.asset_id) ?? selectedAsset
     : null;
   const selectedAssetId = selectedAssetForDrawer?.properties.asset_id ?? null;
+  const quickNoteTarget = selectedAssetForDrawer
+    ? geoQuickNoteTarget.facility(selectedAssetForDrawer.properties.asset_id)
+    : selectedEquipment
+      ? geoQuickNoteTarget.equipment(selectedEquipment.tag)
+      : selectedPoint
+        ? geoQuickNoteTarget.pin(selectedPoint)
+        : null;
+  const quickNotesForSelection = quickNoteTarget ? quickNotesByTarget[quickNoteTarget] ?? [] : [];
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const facilityLandmarksLayerRef = useRef<FacilityLandmarksMapLayer | null>(null);
@@ -266,7 +334,13 @@ export default function GeoNavigation() {
   facilityDataRef.current = facilityData;
   const facility3dRef = useRef(facility3dEnabled);
   facility3dRef.current = facility3dEnabled;
+  const highlightedAssetIdRef = useRef<string | null>(null);
+  const initialSelectionFocusedRef = useRef(false);
   const mapErrorReportedRef = useRef(false);
+
+  useEffect(() => {
+    writeGeoQuickNotes(quickNotesByTarget);
+  }, [quickNotesByTarget]);
 
   useEffect(() => {
     if (!mapContainerRef.current) return;
@@ -280,10 +354,12 @@ export default function GeoNavigation() {
         zoom: initialView.zoom,
         minZoom: MIN_GEO_ZOOM,
         maxZoom: MAX_GEO_ZOOM,
-        pitch: initialView.terrain3d ? 52 : 0,
-        bearing: initialView.terrain3d ? -16 : 0,
+        pitch: initialView.pitch,
+        bearing: initialView.bearing,
         attributionControl: false,
         cooperativeGestures: false,
+        dragRotate: true,
+        pitchWithRotate: true,
       });
     } catch {
       setMapUnavailable(true);
@@ -299,17 +375,17 @@ export default function GeoNavigation() {
     siteMarkerRef.current = siteMarker;
 
     map.on("load", () => {
-      map.addSource(FACILITY_SOURCE_ID, { type: "geojson", data: facilityDataRef.current });
+      map.addSource(FACILITY_SOURCE_ID, { type: "geojson", data: facilityDataRef.current, promoteId: "asset_id" });
       map.addLayer({
         id: FACILITY_LAYER_IDS[0],
         type: "fill-extrusion",
         source: FACILITY_SOURCE_ID,
-        filter: ["==", "$type", "Polygon"],
+        filter: ["all", ["==", "$type", "Polygon"], ["!=", "category", "piping"]],
         paint: {
-          "fill-extrusion-color": ["match", ["get", "category"], ...FACILITY_CATEGORY_COLORS],
+          "fill-extrusion-color": ["case", ["boolean", ["feature-state", "selected"], false], "#facc15", ["match", ["get", "category"], ...FACILITY_CATEGORY_COLORS]],
           "fill-extrusion-height": ["to-number", ["get", "height_m"], 0],
           "fill-extrusion-base": 0,
-          "fill-extrusion-opacity": ["case", ["==", ["get", "height_source"], "placeholder"], 0.42, 0.92],
+          "fill-extrusion-opacity": ["case", ["boolean", ["feature-state", "selected"], false], 0.98, ["==", ["get", "height_source"], "placeholder"], 0.42, 0.9],
           "fill-extrusion-vertical-gradient": true,
         },
       });
@@ -317,11 +393,11 @@ export default function GeoNavigation() {
         id: FACILITY_LAYER_IDS[1],
         type: "line",
         source: FACILITY_SOURCE_ID,
-        filter: ["in", "$type", "LineString", "MultiLineString"],
+        filter: ["all", ["in", "$type", "LineString", "MultiLineString"], ["==", "category", "piping"]],
         paint: {
-          "line-color": ["match", ["get", "category"], ...FACILITY_CATEGORY_COLORS],
-          "line-width": 3,
-          "line-opacity": ["case", ["==", ["get", "height_source"], "placeholder"], 0.58, 0.95],
+          "line-color": ["case", ["boolean", ["feature-state", "selected"], false], "#facc15", "#22d3ee"],
+          "line-width": ["case", ["boolean", ["feature-state", "selected"], false], 5, 2.4],
+          "line-opacity": ["case", ["==", ["get", "height_source"], "placeholder"], 0.66, 0.95],
         },
       });
       map.addLayer({
@@ -330,11 +406,33 @@ export default function GeoNavigation() {
         source: FACILITY_SOURCE_ID,
         filter: ["==", "$type", "Point"],
         paint: {
-          "circle-radius": 5,
-          "circle-color": ["match", ["get", "category"], ...FACILITY_CATEGORY_COLORS],
+          "circle-radius": ["case", ["boolean", ["feature-state", "selected"], false], 8, 5],
+          "circle-color": ["case", ["boolean", ["feature-state", "selected"], false], "#facc15", ["match", ["get", "category"], ...FACILITY_CATEGORY_COLORS]],
           "circle-opacity": ["case", ["==", ["get", "height_source"], "placeholder"], 0.62, 0.96],
-          "circle-stroke-width": 1.5,
-          "circle-stroke-color": "#ffffff",
+          "circle-stroke-width": ["case", ["boolean", ["feature-state", "selected"], false], 3, 1.5],
+          "circle-stroke-color": "#f8fafc",
+        },
+      });
+      map.addLayer({
+        id: FACILITY_LAYER_IDS[3],
+        type: "symbol",
+        source: FACILITY_SOURCE_ID,
+        minzoom: 15,
+        filter: ["has", "asset_id"],
+        layout: {
+          "text-field": ["coalesce", ["get", "tag"], ["get", "asset_id"], ["get", "name"]],
+          "text-font": ["Open Sans Regular"],
+          "text-size": ["interpolate", ["linear"], ["zoom"], 15, 9, 21, 13],
+          "text-offset": [0, 1.25],
+          "text-anchor": "top",
+          "text-allow-overlap": false,
+          "text-ignore-placement": false,
+        },
+        paint: {
+          "text-color": ["case", ["boolean", ["feature-state", "selected"], false], "#fde047", "#67e8f9"],
+          "text-halo-color": "#07111c",
+          "text-halo-width": 1.5,
+          "text-halo-blur": 0.2,
         },
       });
       const landmarksLayer = createFacilityLandmarksLayer();
@@ -352,6 +450,8 @@ export default function GeoNavigation() {
         lat: center.lat,
         lon: center.lng,
         zoom: map.getZoom(),
+        pitch: map.getPitch(),
+        bearing: map.getBearing(),
         terrain3d: terrainEnabledRef.current,
       });
     });
@@ -367,6 +467,7 @@ export default function GeoNavigation() {
         : undefined;
       if (asset) {
         setSelectedAsset(asset);
+        setSelectedEquipment(getEquipmentByTag(asset.properties.asset_id) ?? null);
         setSelectedFeature(null);
         setSelectedPoint(null);
         return;
@@ -375,6 +476,7 @@ export default function GeoNavigation() {
       const point = { lat: event.lngLat.lat, lon: event.lngLat.lng };
       if (isValidCoordinate(point)) setSelectedPoint(point);
       setSelectedAsset(null);
+      setSelectedEquipment(null);
       const layers = LOCAL_LAYER_IDS.filter((id) => map.getLayer(id));
       const hit = layers.length ? map.queryRenderedFeatures(event.point, { layers })[0] : undefined;
       if (hit && surveyLayerRef.current) {
@@ -423,11 +525,17 @@ export default function GeoNavigation() {
     if (!mapReady) return;
     const map = mapRef.current;
     if (!map) return;
-    if (map.getLayer(FACILITY_LAYER_IDS[0])) {
-      map.setLayoutProperty(FACILITY_LAYER_IDS[0], "visibility", facility3dEnabled ? "visible" : "none");
-    }
+    const visibility: Array<[string, boolean]> = [
+      [FACILITY_LAYER_IDS[0], facility3dEnabled],
+      [FACILITY_LAYER_IDS[1], pipewaysEnabled],
+      [FACILITY_LAYER_IDS[2], equipmentPointsEnabled],
+      [FACILITY_LAYER_IDS[3], cadLabelsEnabled],
+    ];
+    visibility.forEach(([layerId, enabled]) => {
+      if (map.getLayer(layerId)) map.setLayoutProperty(layerId, "visibility", enabled ? "visible" : "none");
+    });
     facilityLandmarksLayerRef.current?.setVisible(facility3dEnabled);
-  }, [facility3dEnabled, mapReady]);
+  }, [facility3dEnabled, pipewaysEnabled, equipmentPointsEnabled, cadLabelsEnabled, mapReady]);
 
   useEffect(() => {
     if (!mapReady) return;
@@ -445,10 +553,22 @@ export default function GeoNavigation() {
     selectedMarkerRef.current = null;
     if (!selectedPoint) return;
     selectedMarkerRef.current = new maplibregl.Marker({
-      element: markerElement("geo-marker geo-marker-selected", L("Selected coordinate — not a verified asset", "Coordonnée sélectionnée — pas un actif vérifié")),
+      element: markerElement("geo-marker geo-marker-selected", L("Selected user pin — not a verified asset", "Point utilisateur — pas un actif vérifié")),
       anchor: "center",
     }).setLngLat([selectedPoint.lon, selectedPoint.lat]).addTo(map);
   }, [selectedPoint, mapReady, L]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady) return;
+    const previousId = highlightedAssetIdRef.current;
+    const nextId = selectedAssetForDrawer?.geometry ? selectedAssetId : null;
+    if (previousId && previousId !== nextId) {
+      map.setFeatureState?.({ source: FACILITY_SOURCE_ID, id: previousId }, { selected: false });
+    }
+    if (nextId) map.setFeatureState?.({ source: FACILITY_SOURCE_ID, id: nextId }, { selected: true });
+    highlightedAssetIdRef.current = nextId;
+  }, [selectedAssetForDrawer, selectedAssetId, mapReady]);
 
   useEffect(() => {
     if (facilityLayerName) {
@@ -504,9 +624,9 @@ export default function GeoNavigation() {
       map.flyTo({
         center: [GNL1Z_REFERENCE_POINT.lon, GNL1Z_REFERENCE_POINT.lat],
         zoom: DEFAULT_GEO_ZOOM,
-        pitch: 0,
-        bearing: 0,
-        duration: 800,
+        pitch: DEFAULT_GEO_PITCH,
+        bearing: DEFAULT_GEO_BEARING,
+        duration: 900,
       });
     }
   };
@@ -520,17 +640,27 @@ export default function GeoNavigation() {
       setSearchError("");
       setSelectedPoint(point);
       setSelectedAsset(null);
+      setSelectedEquipment(null);
       mapRef.current?.flyTo({
         center: [point.lon, point.lat],
-        zoom: Math.max(view.zoom, 17),
-        duration: 900,
+        zoom: Math.min(MAX_GEO_ZOOM, Math.max(view.zoom, 19)),
+        pitch: Math.max(view.pitch, 46),
+        bearing: view.bearing,
+        duration: 1100,
       });
       setSearchValue("");
       return;
     }
-    if (facilitySearchResults.length === 1) {
+    const resultCount = facilitySearchResults.length + equipmentSearchResults.length;
+    if (resultCount === 1 && facilitySearchResults.length === 1) {
       setSearchError("");
       selectFacilityAsset(facilitySearchResults[0]);
+      setSearchValue("");
+      return;
+    }
+    if (resultCount === 1 && equipmentSearchResults.length === 1) {
+      setSearchError("");
+      selectEquipment(equipmentSearchResults[0]);
       setSearchValue("");
       return;
     }
@@ -540,24 +670,52 @@ export default function GeoNavigation() {
       : "");
   };
 
-  const focusFacilityAsset = (asset: FacilityAssetFeature) => {
+  const focusFacilityAsset = useCallback((asset: FacilityAssetFeature) => {
     const bounds = facilityFeatureBounds(asset);
     const map = mapRef.current;
     if (!bounds || !map || !mapReady) return;
     const { west, south, east, north } = bounds;
+    const pitch = facility3dRef.current ? Math.max(map.getPitch(), 52) : map.getPitch();
+    const bearing = map.getBearing();
     if (west === east && south === north) {
-      map.flyTo({ center: [(west + east) / 2, (south + north) / 2], zoom: 18, pitch: facility3dRef.current ? 52 : 0, bearing: -16, duration: 850 });
+      map.flyTo({ center: [west, south], zoom: 20.5, pitch, bearing, duration: 1200 });
     } else {
-      map.fitBounds([[west, south], [east, north]], { padding: 56, maxZoom: 18, duration: 850 });
+      map.fitBounds([[west, south], [east, north]], { padding: 76, maxZoom: 20.5, pitch, bearing, duration: 1200 });
     }
-  };
+  }, [mapReady]);
 
   const selectFacilityAsset = (asset: FacilityAssetFeature) => {
     setSelectedAsset(asset);
+    setSelectedEquipment(getEquipmentByTag(asset.properties.asset_id) ?? null);
     setSelectedFeature(null);
     setSelectedPoint(null);
     focusFacilityAsset(asset);
   };
+
+  const selectEquipment = (equipment: Equipment) => {
+    const linkedFeature = findFacilityAssetById(facilityData.features as FacilityAssetFeature[], equipment.tag);
+    setSelectedEquipment(equipment);
+    setSelectedAsset(linkedFeature);
+    setSelectedFeature(null);
+    setSelectedPoint(null);
+    if (linkedFeature?.geometry) focusFacilityAsset(linkedFeature);
+  };
+
+  useEffect(() => {
+    if (!mapReady || initialSelectionFocusedRef.current) return;
+    if (selectedAssetForDrawer?.geometry) {
+      focusFacilityAsset(selectedAssetForDrawer);
+      initialSelectionFocusedRef.current = true;
+    } else if (selectedEquipment) {
+      const linkedFeature = findFacilityAssetById(facilityData.features as FacilityAssetFeature[], selectedEquipment.tag);
+      if (linkedFeature?.geometry) {
+        focusFacilityAsset(linkedFeature);
+        initialSelectionFocusedRef.current = true;
+      }
+    } else if (!selectedAssetForDrawer) {
+      initialSelectionFocusedRef.current = true;
+    }
+  }, [mapReady, selectedAssetForDrawer, selectedEquipment, facilityData, focusFacilityAsset]);
 
   const updateLocalAuditFields = (assetId: string, update: FacilityAuditUpdate) => {
     const updatedProperties = {
@@ -792,17 +950,13 @@ export default function GeoNavigation() {
 
   const toggleFacility3d = () => {
     const map = mapRef.current;
-    if (!map) return;
     const enabled = !facility3dRef.current;
     facility3dRef.current = enabled;
     setFacility3dEnabled(enabled);
-    if (map.getLayer(FACILITY_LAYER_IDS[0])) {
-      map.setLayoutProperty(FACILITY_LAYER_IDS[0], "visibility", enabled ? "visible" : "none");
-    }
+    if (!map) return;
     facilityLandmarksLayerRef.current?.setVisible(enabled);
     map.easeTo({
-      pitch: terrainEnabledRef.current ? 52 : enabled ? 40 : 0,
-      bearing: terrainEnabledRef.current ? -16 : enabled ? -8 : 0,
+      pitch: enabled ? Math.max(map.getPitch(), 52) : terrainEnabledRef.current ? Math.max(map.getPitch(), 42) : 0,
       duration: 650,
     });
   };
@@ -814,11 +968,28 @@ export default function GeoNavigation() {
     terrainEnabledRef.current = enabled;
     map.setTerrain(enabled ? { source: "terrain", exaggeration: 1.15 } : null);
     map.easeTo({
-      pitch: enabled ? 52 : facility3dRef.current ? 40 : 0,
-      bearing: enabled ? -16 : facility3dRef.current ? -8 : 0,
+      pitch: enabled ? Math.max(map.getPitch(), 48) : facility3dRef.current ? Math.max(map.getPitch(), 42) : 0,
       duration: 650,
     });
     setView((current) => ({ ...current, terrain3d: enabled }));
+  };
+
+  const setCameraPitch = (pitch: number) => {
+    const map = mapRef.current;
+    if (!map) return;
+    map.easeTo({ pitch: Math.min(MAX_GEO_PITCH, Math.max(MIN_GEO_PITCH, pitch)), duration: 380 });
+  };
+
+  const rotateCamera = (delta: number) => {
+    const map = mapRef.current;
+    if (!map) return;
+    map.easeTo({ bearing: map.getBearing() + delta, duration: 320 });
+  };
+
+  const resetCameraOrientation = () => {
+    const map = mapRef.current;
+    if (!map) return;
+    map.easeTo({ bearing: 0, pitch: facility3dRef.current ? DEFAULT_GEO_PITCH : 0, duration: 420 });
   };
 
   const zoomBy = (amount: number) => {
@@ -833,12 +1004,29 @@ export default function GeoNavigation() {
     window.setTimeout(() => setCopyMessage(""), 2500);
   };
 
+  const addQuickNote = (text: string) => {
+    if (!quickNoteTarget) return;
+    setQuickNotesByTarget((current) => addGeoQuickNote(current, quickNoteTarget, text));
+  };
+
   const copyViewLink = async () => {
-    const query = geoViewQuery(view, selectedPoint);
+    const map = mapRef.current;
+    const center = map?.getCenter();
+    const currentView: GeoMapView = map && center
+      ? {
+        lat: center.lat,
+        lon: center.lng,
+        zoom: map.getZoom(),
+        pitch: map.getPitch(),
+        bearing: map.getBearing(),
+        terrain3d: terrainEnabledRef.current,
+      }
+      : view;
+    const query = geoViewQuery(currentView, selectedPoint, selectedAssetId, selectedEquipment?.tag);
     const url = new URL(window.location.href);
     url.search = query;
     const success = await copyToClipboard(url.toString());
-    setCopyMessage(success ? L("View link copied", "Lien de la vue copié") : L("Could not copy view link", "Impossible de copier le lien de la vue"));
+    setCopyMessage(success ? L("Direct map link copied", "Lien direct de la carte copié") : L("Could not copy view link", "Impossible de copier le lien de la vue"));
     window.setTimeout(() => setCopyMessage(""), 2500);
   };
 
@@ -851,226 +1039,295 @@ export default function GeoNavigation() {
     setSearchError("");
     setSelectedFeature(null);
     setSelectedAsset(null);
+    setSelectedEquipment(null);
   };
 
   return (
-    <div className="bg-background p-2 md:p-3">
-      <h1 className="sr-only">GNL1Z · Arzew</h1>
+    <div className="geo-page" data-map-layout={basemapLayout}>
+      <h1 className="sr-only">GNL1Z · Arzew engineering map</h1>
       <section
-        className="geo-map relative isolate h-[calc(100dvh-10rem)] min-h-[360px] overflow-hidden rounded-xl border border-border bg-slate-200 shadow-card dark:bg-slate-950 md:h-[calc(100dvh-7rem)] md:min-h-[480px]"
-        aria-label={L("GNL1Z interactive map", "Carte interactive de GNL1Z")}
+        className="geo-map"
+        aria-label={L("GNL1Z full-screen interactive engineering map", "Carte d'ingénierie interactive plein écran GNL1Z")}
       >
-        <div ref={mapContainerRef} className="absolute inset-0" data-testid="geo-map-canvas" />
+        <div ref={mapContainerRef} className="geo-map-canvas" data-testid="geo-map-canvas" />
+        <div className="geo-grid-overlay" aria-hidden="true" />
 
         {!mapReady && !mapUnavailable && (
-          <div className="pointer-events-none absolute inset-0 z-[2] grid place-items-center bg-background/20 text-xs font-medium text-foreground backdrop-blur-[1px]" aria-live="polite">
-            {L("Loading map…", "Chargement de la carte…")}
-          </div>
+          <div className="geo-map-loading" aria-live="polite">{L("Loading map…", "Chargement de la carte…")}</div>
         )}
         {mapUnavailable && (
-          <div className="absolute bottom-16 left-3 z-[8] flex max-w-sm items-center gap-2 rounded-lg border border-amber-500/30 bg-background/95 px-3 py-2 text-[11px] shadow-lg" role="status">
-            <Unplug className="h-4 w-4 shrink-0 text-amber-600" />
-            <span>{L("Map tiles are unavailable. Try another map layout.", "Tuiles cartographiques indisponibles. Essayez un autre fond.")}</span>
+          <div className="geo-map-warning" role="status">
+            <Unplug className="h-4 w-4 shrink-0" />
+            <span>{L("Map tiles unavailable · try another layout", "Tuiles indisponibles · essayez un autre fond")}</span>
           </div>
         )}
 
-        <div className="absolute left-3 right-16 top-3 z-[10] sm:right-auto sm:w-[min(34rem,calc(100vw-7rem))]">
-          <div className="mb-2 inline-flex max-w-full items-center gap-2 rounded-md border border-border/80 bg-background/95 px-2.5 py-1.5 text-[11px] font-semibold shadow backdrop-blur">
-            <Globe2 className="h-3.5 w-3.5 shrink-0 text-primary" />
-            <span>GNL1Z · Arzew</span>
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-orange-500" aria-hidden="true" />
-            <span className="truncate font-normal text-muted-foreground" title={L("This supplied map reference is not a surveyed boundary, entrance, building or equipment location.", "Ce point cartographique fourni n'est pas une limite levée, une entrée, un bâtiment ou un équipement.")}>{L("Map reference · not surveyed", "Référence cartographique · non levée")}</span>
+        <div className="geo-map-topbar">
+          <div className="geo-brand-row">
+            <Link to="/" className="geo-back-link" aria-label={L("Back to GNL1Z dashboard", "Retour au tableau de bord GNL1Z")} title={L("Back to dashboard", "Retour au tableau de bord")}>
+              <ArrowLeft className="h-4 w-4" />
+            </Link>
+            <div className="geo-brand-block">
+              <span className="geo-brand-icon"><Building2 className="h-4 w-4" /></span>
+              <span className="min-w-0">
+                <span className="geo-brand-name">GNL1Z <span>·</span> ARZEW</span>
+                <span className="geo-brand-caption">{L("ENGINEERING MAP", "CARTE D'INGÉNIERIE")}</span>
+              </span>
+            </div>
+            <span
+              className={`geo-position-status ${facilityGeometryCount ? "is-mapped" : "is-pending"}`}
+              title={L("Drawing candidates without reviewed coordinates are not shown as map positions.", "Les candidats sans coordonnées vérifiées ne sont pas affichés comme positions cartographiques.")}
+            >
+              <span className="geo-status-dot" aria-hidden="true" />
+              {facilityGeometryCount ? L("Mapped features", "Entités localisées") : L("Positions pending", "Positions en attente")}
+            </span>
           </div>
 
-          <form onSubmit={submitMapSearch} className="flex gap-2 rounded-xl border border-border/80 bg-background/95 p-1.5 shadow-xl backdrop-blur" role="search">
-            <label className="relative min-w-0 flex-1">
-              <span className="sr-only">{L("Search places inside GNL1Z", "Rechercher des lieux dans GNL1Z")}</span>
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <form onSubmit={submitMapSearch} className="geo-searchbar" role="search">
+            <label className="geo-search-field">
+              <span className="sr-only">{L("Search equipment, tags, services, areas or coordinates", "Rechercher équipements, tags, services, zones ou coordonnées")}</span>
+              <Search className="geo-search-icon" aria-hidden="true" />
               <input
                 type="search"
                 value={searchValue}
                 onChange={(event) => { setSearchValue(event.target.value); setSearchError(""); setLayersPanelOpen(false); }}
-                placeholder={L("Search places, asset tags, or coordinates…", "Rechercher lieux, tags ou coordonnées…")}
-                aria-label={L("Search places inside GNL1Z", "Rechercher des lieux dans GNL1Z")}
+                placeholder={L("Tag, service, area, train, or lat / lon…", "Tag, service, zone, train ou lat / lon…")}
+                aria-label={L("Search equipment, tags, services, areas or coordinates", "Rechercher équipements, tags, services, zones ou coordonnées")}
                 aria-invalid={Boolean(searchError)}
                 aria-autocomplete="list"
                 aria-expanded={Boolean(searchValue.trim() && !parseCoordinateInput(searchValue))}
                 aria-controls={searchValue.trim() && !parseCoordinateInput(searchValue) ? "geo-place-search-results" : undefined}
-                className="h-10 w-full rounded-lg border-0 bg-transparent pl-9 pr-3 text-sm outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                className="geo-search-input"
               />
+              {searchValue && (
+                <button type="button" className="geo-search-clear" onClick={() => { setSearchValue(""); setSearchError(""); }} aria-label={L("Clear search", "Effacer la recherche")}>
+                  <X className="h-4 w-4" />
+                </button>
+              )}
             </label>
-            <Button type="submit" size="sm" className="h-10 shrink-0 px-3" aria-label={L("Search map", "Rechercher sur la carte")}>
-              <Search className="h-4 w-4" /><span className="hidden sm:inline">{L("Go", "Aller")}</span>
+            <Button type="submit" size="sm" className="geo-search-submit" aria-label={L("Search map", "Rechercher sur la carte")}>
+              <Search className="h-4 w-4" /><span>{L("Search", "Chercher")}</span>
             </Button>
           </form>
 
-          {searchError && <p className="mt-1 rounded-md border border-destructive/20 bg-background/95 px-3 py-2 text-xs text-destructive shadow" role="alert">{searchError}</p>}
+          {searchError && <p className="geo-search-error" role="alert">{searchError}</p>}
           {searchValue.trim() && !parseCoordinateInput(searchValue) && (
-            <div id="geo-place-search-results" className="mt-1 max-h-[min(55vh,26rem)] overflow-y-auto rounded-xl border border-border bg-background/95 p-1.5 shadow-xl backdrop-blur" aria-label={L("GNL1Z place search results", "Résultats de recherche de lieux GNL1Z")}>
-              {facilitySearchResults.length ? facilitySearchResults.map((feature) => (
-                <button
-                  key={feature.properties.asset_id}
-                  type="button"
-                  onClick={() => { selectFacilityAsset(feature); setSearchValue(""); }}
-                  className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <span className="h-2.5 w-2.5 shrink-0 rounded-sm" style={{ backgroundColor: FACILITY_CATEGORY_SWATCHES[feature.properties.category] }} />
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-xs font-medium">{feature.properties.name} · {feature.properties.asset_id}</span>
-                    <span className="mt-0.5 block truncate font-mono text-[10px] text-muted-foreground">{feature.properties.sheet_ref}</span>
-                  </span>
-                  <span className={`shrink-0 rounded-full px-2 py-0.5 text-[9px] ${feature.geometry ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" : "bg-muted text-muted-foreground"}`}>
-                    {feature.geometry ? L("Mapped", "Localisé") : L("Not mapped", "Non localisé")}
-                  </span>
-                </button>
-              )) : (
-                <p className="px-2.5 py-3 text-xs text-muted-foreground">{L("No matching GNL1Z place. Try a name or equipment tag.", "Aucun lieu GNL1Z correspondant. Essayez un nom ou un tag d'équipement.")}</p>
+            <div id="geo-place-search-results" className="geo-search-results" aria-label={L("Engineering map search results", "Résultats de recherche de la carte d'ingénierie")}>
+              {facilitySearchResults.length > 0 && (
+                <div className="geo-result-group">
+                  <p className="geo-result-heading">{L("Facility drawing candidates", "Candidats des plans d'usine")}</p>
+                  {facilitySearchResults.map((feature) => (
+                    <button
+                      key={`facility-${feature.properties.asset_id}`}
+                      type="button"
+                      onClick={() => { selectFacilityAsset(feature); setSearchValue(""); }}
+                      className="geo-search-result"
+                    >
+                      <span className="geo-result-swatch" style={{ backgroundColor: FACILITY_CATEGORY_SWATCHES[feature.properties.category] }} />
+                      <span className="geo-result-copy">
+                        <span className="geo-result-title">{feature.properties.name}</span>
+                        <span className="geo-result-meta"><code>{feature.properties.asset_id}</code><span>{feature.properties.sheet_ref}</span></span>
+                      </span>
+                      <span className={`geo-result-badge ${feature.geometry ? "is-mapped" : "is-unmapped"}`}>
+                        {feature.geometry ? L("Mapped", "Localisé") : L("Unlocated", "Non localisé")}
+                      </span>
+                    </button>
+                  ))}
+                </div>
               )}
-              {facilitySearchResults.length > 0 && <p className="border-t border-border px-2.5 pt-2 text-[10px] text-muted-foreground">{L("Unmapped records are searchable, but cannot be positioned on the map until reviewed geometry is available.", "Les éléments non localisés sont consultables, mais ne peuvent pas être placés sur la carte avant validation de leur géométrie.")}</p>}
+              {equipmentSearchResults.length > 0 && (
+                <div className="geo-result-group">
+                  <p className="geo-result-heading">{L("Equipment register", "Registre des équipements")}</p>
+                  {equipmentSearchResults.map((equipment) => {
+                    const linkedFeature = findFacilityAssetById(facilityData.features as FacilityAssetFeature[], equipment.tag);
+                    return (
+                      <button
+                        key={`equipment-${equipment.tag}`}
+                        type="button"
+                        onClick={() => { selectEquipment(equipment); setSearchValue(""); }}
+                        className="geo-search-result"
+                      >
+                        <span className="geo-result-equipment-icon"><MapPin className="h-3.5 w-3.5" /></span>
+                        <span className="geo-result-copy">
+                          <span className="geo-result-title">{equipment.name_en || equipment.name}</span>
+                          <span className="geo-result-meta"><code>{equipment.tag}</code><span>{equipment.unit} · {equipment.section}</span></span>
+                        </span>
+                        <span className={`geo-result-badge ${linkedFeature?.geometry ? "is-mapped" : "is-unmapped"}`}>
+                          {linkedFeature?.geometry ? L("Mapped", "Localisé") : L("Register only", "Registre")}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+              {!facilitySearchResults.length && !equipmentSearchResults.length && (
+                <p className="geo-search-empty">{L("No matching register or drawing candidate. Try a tag, service, area, or coordinates.", "Aucun tag ou candidat de plan correspondant. Essayez un tag, service, zone ou coordonnées.")}</p>
+              )}
+              {(facilitySearchResults.length > 0 || equipmentSearchResults.length > 0) && (
+                <p className="geo-result-footnote">{L("Unlocated records stay searchable and do not move the map. Only reviewed geometry can be highlighted and flown to.", "Les éléments non localisés restent consultables sans déplacer la carte. Seule une géométrie vérifiée peut être mise en évidence et ciblée.")}</p>
+              )}
             </div>
           )}
         </div>
 
-        <div className="absolute right-3 top-3 z-[12] flex flex-col overflow-hidden rounded-lg border border-border bg-background/95 shadow-lg backdrop-blur">
-          <button type="button" className="geo-control-button" onClick={() => zoomBy(1)} disabled={!mapReady} aria-label={L("Zoom in", "Zoomer")}><ZoomIn className="h-4 w-4" /></button>
-          <button type="button" className="geo-control-button border-t border-border" onClick={() => zoomBy(-1)} disabled={!mapReady} aria-label={L("Zoom out", "Dézoomer")}><ZoomOut className="h-4 w-4" /></button>
-          <button type="button" className="geo-control-button border-t border-border" onClick={returnToReference} disabled={!mapReady} aria-label={L("Return to GNL1Z map reference", "Revenir à la référence cartographique GNL1Z")} title={L("Return to the supplied map reference", "Revenir au point cartographique fourni")}>
-            <RotateCcw className="h-4 w-4" />
-          </button>
+        <div className="geo-map-controls" aria-label={L("Map controls", "Commandes cartographiques")}>
+          <button type="button" className="geo-control-button" onClick={() => zoomBy(1)} disabled={!mapReady} aria-label={L("Zoom in", "Zoomer")} title={L("Zoom in", "Zoomer")}><ZoomIn className="h-4 w-4" /></button>
+          <button type="button" className="geo-control-button" onClick={() => zoomBy(-1)} disabled={!mapReady} aria-label={L("Zoom out", "Dézoomer")} title={L("Zoom out", "Dézoomer")}><ZoomOut className="h-4 w-4" /></button>
+          <span className="geo-control-divider" />
+          <button type="button" className={`geo-control-button ${facility3dEnabled ? "is-active" : ""}`} onClick={toggleFacility3d} disabled={!mapReady} aria-label={L("Toggle 3D structures", "Activer ou désactiver les structures 3D")} aria-pressed={facility3dEnabled} title={L("3D structures", "Structures 3D")}><Building2 className="h-4 w-4" /></button>
+          <button type="button" className="geo-control-button" onClick={resetCameraOrientation} disabled={!mapReady} aria-label={L("Reset camera orientation", "Réinitialiser l'orientation de la caméra")} title={`${L("Reset orientation", "Réinitialiser l'orientation")} · ${view.bearing.toFixed(0)}°`}><Compass className="h-4 w-4" style={{ transform: `rotate(${-view.bearing}deg)` }} /></button>
+          <button type="button" className="geo-control-button" onClick={returnToReference} disabled={!mapReady} aria-label={L("Return to map reference", "Revenir au point cartographique de référence")} title={L("Return to map reference", "Revenir au point cartographique de référence")}><RotateCcw className="h-4 w-4" /></button>
+          <span className="geo-control-divider" />
           <button
             type="button"
-            className={`geo-control-button border-t border-border ${layersPanelOpen ? "bg-primary/10 text-primary" : ""}`}
+            className={`geo-control-button ${layersPanelOpen ? "is-active" : ""}`}
             onClick={() => { setLayersPanelOpen((open) => !open); setSearchValue(""); setSearchError(""); }}
             aria-label={L("Map layouts and layers", "Fonds et couches cartographiques")}
             aria-expanded={layersPanelOpen}
             aria-controls="geo-map-layers-panel"
             title={L("Map layouts and layers", "Fonds et couches cartographiques")}
-          >
-            <Layers3 className="h-4 w-4" />
-          </button>
-          <button type="button" className="geo-control-button border-t border-border" onClick={copyViewLink} aria-label={L("Copy map link", "Copier le lien de la carte")} title={L("Copy map link", "Copier le lien de la carte")}>
-            <Share2 className="h-4 w-4" />
-          </button>
+          ><Layers3 className="h-4 w-4" /></button>
+          <button type="button" className="geo-control-button" onClick={copyViewLink} aria-label={L("Copy direct map link", "Copier le lien direct de la carte")} title={L("Copy direct map link", "Copier le lien direct de la carte")}><Share2 className="h-4 w-4" /></button>
         </div>
 
-        <section id="geo-map-layers-panel" hidden={!layersPanelOpen} className="absolute left-3 right-3 top-[6.5rem] z-[11] max-h-[calc(100%-8rem)] overflow-y-auto rounded-xl border border-border bg-background/95 p-3 shadow-2xl backdrop-blur sm:left-auto sm:right-14 sm:top-3 sm:w-[min(22rem,calc(100vw-4.75rem))] sm:max-h-[calc(100%-5rem)]" aria-label={L("Map layouts and layers", "Fonds cartographiques et couches de données")}>
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <h2 className="text-sm font-semibold">{L("Map layouts", "Fonds cartographiques")}</h2>
-                <p className="mt-0.5 text-[10px] text-muted-foreground">{L("Choose a map style", "Choisissez un style de carte")}</p>
+        <section id="geo-map-layers-panel" hidden={!layersPanelOpen} className="geo-layers-panel" aria-label={L("Map layouts and engineering layers", "Fonds et couches d'ingénierie")}>
+          <div className="geo-panel-header">
+            <div>
+              <p className="geo-panel-kicker">{L("Map workspace", "Espace cartographique")}</p>
+              <h2>{L("Layers & camera", "Couches et caméra")}</h2>
+            </div>
+            <button type="button" className="geo-panel-close" onClick={() => setLayersPanelOpen(false)} aria-label={L("Close map layers", "Fermer les couches cartographiques")}><X className="h-4 w-4" /></button>
+          </div>
+
+          <p className="geo-panel-section-label">{L("Map layout", "Fond de carte")}</p>
+          <div className="geo-layout-options">
+            {BASEMAP_LAYOUTS.map((layout) => {
+              const LayoutIcon = layout.id === "satellite" ? Satellite : layout.id === "dark" ? Moon : Sun;
+              const active = basemapLayout === layout.id;
+              return (
+                <button key={layout.id} type="button" onClick={() => setBasemapLayout(layout.id)} aria-pressed={active} className={`geo-layout-option ${active ? "is-active" : ""}`}>
+                  <LayoutIcon className="h-4 w-4 shrink-0" /><span>{L(layout.en, layout.fr)}</span>
+                </button>
+              );
+            })}
+          </div>
+          <p className="geo-layout-credit">{activeBasemap.credit}</p>
+
+          <div className="geo-layer-group">
+            <p className="geo-panel-section-label">{L("Engineering layers", "Couches d'ingénierie")}</p>
+            <button type="button" className="geo-layer-toggle" onClick={toggleFacility3d} aria-pressed={facility3dEnabled}>
+              <span className="geo-layer-symbol geo-layer-structure"><Building2 className="h-3.5 w-3.5" /></span>
+              <span className="geo-layer-copy"><span>{L("3D structures", "Structures 3D")}</span><small>{L("Buildings, tanks and landmarks", "Bâtiments, réservoirs et repères")}</small></span>
+              <span className={`geo-toggle ${facility3dEnabled ? "is-on" : ""}`} aria-hidden="true"><span /></span>
+            </button>
+            <button type="button" className="geo-layer-toggle" onClick={() => setPipewaysEnabled((enabled) => !enabled)} aria-pressed={pipewaysEnabled}>
+              <span className="geo-layer-symbol geo-layer-pipe"><span /></span>
+              <span className="geo-layer-copy"><span>{L("Pipeways & racks", "Pipeways et racks")}</span><small>{L("CAD line geometry", "Géométrie linéaire CAO")}</small></span>
+              <span className={`geo-toggle ${pipewaysEnabled ? "is-on" : ""}`} aria-hidden="true"><span /></span>
+            </button>
+            <button type="button" className="geo-layer-toggle" onClick={() => setEquipmentPointsEnabled((enabled) => !enabled)} aria-pressed={equipmentPointsEnabled}>
+              <span className="geo-layer-symbol geo-layer-point"><MapPin className="h-3.5 w-3.5" /></span>
+              <span className="geo-layer-copy"><span>{L("Sub-unit equipment points", "Points d'équipements par sous-unité")}</span><small>{L("Tag-level point geometry", "Géométrie ponctuelle par tag")}</small></span>
+              <span className={`geo-toggle ${equipmentPointsEnabled ? "is-on" : ""}`} aria-hidden="true"><span /></span>
+            </button>
+            <button type="button" className="geo-layer-toggle" onClick={() => setCadLabelsEnabled((enabled) => !enabled)} aria-pressed={cadLabelsEnabled}>
+              <span className="geo-layer-symbol geo-layer-label"><span>TAG</span></span>
+              <span className="geo-layer-copy"><span>{L("CAD-style labels", "Étiquettes style CAO")}</span><small>{L("Equipment tags at high zoom", "Tags d'équipement à fort zoom")}</small></span>
+              <span className={`geo-toggle ${cadLabelsEnabled ? "is-on" : ""}`} aria-hidden="true"><span /></span>
+            </button>
+            <button type="button" className="geo-layer-toggle" onClick={toggleTerrain} aria-pressed={view.terrain3d}>
+              <span className="geo-layer-symbol geo-layer-terrain"><Mountain className="h-3.5 w-3.5" /></span>
+              <span className="geo-layer-copy"><span>{L("Regional terrain relief", "Relief topographique régional")}</span><small>{L("Raster elevation surface", "Surface altimétrique raster")}</small></span>
+              <span className={`geo-toggle ${view.terrain3d ? "is-on" : ""}`} aria-hidden="true"><span /></span>
+            </button>
+          </div>
+
+          <div className="geo-camera-control">
+            <div className="flex items-center justify-between gap-2">
+              <label htmlFor="geo-map-pitch" className="geo-panel-section-label mb-0">{L("Camera pitch", "Inclinaison caméra")}</label>
+              <span className="font-mono text-[10px] tabular-nums text-muted-foreground">{Math.round(view.pitch)}°</span>
+            </div>
+            <input id="geo-map-pitch" type="range" min={MIN_GEO_PITCH} max={MAX_GEO_PITCH} step="1" value={view.pitch} onChange={(event) => setCameraPitch(Number(event.target.value))} aria-label={L("Camera pitch", "Inclinaison caméra")} className="geo-pitch-slider" />
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[9px] text-muted-foreground">{L("Level", "À plat")}</span>
+              <div className="flex gap-1.5">
+                <button type="button" className="geo-rotate-button" onClick={() => rotateCamera(-15)} aria-label={L("Rotate map counterclockwise", "Tourner la carte dans le sens antihoraire")}><RotateCcw className="h-3.5 w-3.5" />15°</button>
+                <button type="button" className="geo-rotate-button" onClick={() => rotateCamera(15)} aria-label={L("Rotate map clockwise", "Tourner la carte dans le sens horaire")}><RotateCw className="h-3.5 w-3.5" />15°</button>
               </div>
-              <button type="button" className="geo-control-button h-8 w-8 rounded-md" onClick={() => setLayersPanelOpen(false)} aria-label={L("Close map layers", "Fermer les couches cartographiques")}><X className="h-4 w-4" /></button>
             </div>
+          </div>
 
-            <div className="mt-3 grid grid-cols-2 gap-2">
-              {BASEMAP_LAYOUTS.map((layout) => {
-                const LayoutIcon = layout.id === "satellite" ? Satellite : layout.id === "dark" ? Moon : layout.id === "light" ? Sun : layout.id === "topographic" ? Mountain : MapIcon;
-                const active = basemapLayout === layout.id;
-                return (
-                  <button
-                    key={layout.id}
-                    type="button"
-                    onClick={() => setBasemapLayout(layout.id)}
-                    aria-pressed={active}
-                    className={`flex min-h-12 items-center gap-2 rounded-lg border px-2.5 py-2 text-left text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${active ? "border-primary bg-primary/10 text-primary" : "border-border bg-card hover:bg-muted"}`}
-                  >
-                    <LayoutIcon className="h-4 w-4 shrink-0" />
-                    <span>{L(layout.en, layout.fr)}</span>
-                  </button>
-                );
-              })}
-            </div>
-            <p className="mt-2 text-[9px] leading-relaxed text-muted-foreground">{activeBasemap.credit}</p>
-
-            <div className="mt-3 space-y-2 border-t border-border pt-3">
-              <button type="button" className="flex w-full items-center justify-between gap-3 rounded-lg border border-border px-3 py-2 text-left text-xs hover:bg-muted" onClick={toggleTerrain} aria-pressed={view.terrain3d}>
-                <span className="flex items-center gap-2"><Mountain className="h-4 w-4 text-primary" />{L("Regional terrain relief", "Relief topographique régional")}</span>
-                <span className="text-[10px] text-muted-foreground">{view.terrain3d ? L("On", "Activé") : L("Off", "Désactivé")}</span>
-              </button>
-              <button type="button" className="flex w-full items-center justify-between gap-3 rounded-lg border border-border px-3 py-2 text-left text-xs hover:bg-muted" onClick={toggleFacility3d} aria-pressed={facility3dEnabled}>
-                <span className="flex items-center gap-2"><Building2 className="h-4 w-4 text-primary" />{L("3D asset models", "Modèles d'actifs 3D")}</span>
-                <span className="text-[10px] text-muted-foreground">{facility3dEnabled ? L("On", "Activé") : L("Off", "Désactivé")}</span>
-              </button>
-            </div>
-
-            <label className="mt-3 grid gap-1 border-t border-border pt-3 text-[10px] font-medium text-muted-foreground">
-              {L("Height display filter", "Filtre d'affichage des hauteurs")}
-              <select
-                aria-label={L("Filter assets by verified or placeholder height", "Filtrer les actifs par hauteur vérifiée ou provisoire")}
-                value={heightSourceFilter}
-                onChange={(event) => setHeightSourceFilter(event.target.value as HeightSourceFilter)}
-                className="h-9 rounded-md border border-input bg-card px-2 text-xs text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <option value="all">{L("All places", "Tous les lieux")}</option>
+          <details className="geo-data-tools">
+            <summary>{L("Data tools & provenance", "Données et provenance")}</summary>
+            <label className="mt-3 grid gap-1 text-[10px] font-medium text-muted-foreground">
+              {L("Height display filter", "Filtre des hauteurs affichées")}
+              <select aria-label={L("Filter assets by verified or placeholder height", "Filtrer les actifs par hauteur vérifiée ou provisoire")} value={heightSourceFilter} onChange={(event) => setHeightSourceFilter(event.target.value as HeightSourceFilter)}>
+                <option value="all">{L("All records", "Tous les enregistrements")}</option>
                 <option value="drawing_verified">{L("Drawing-verified heights", "Hauteurs vérifiées sur plan")}</option>
                 <option value="placeholder">{L("Placeholder heights", "Hauteurs provisoires")}</option>
               </select>
             </label>
-
-            <div className="mt-3 border-t border-border pt-3">
-              <p className="mb-2 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground"><Layers3 className="h-3.5 w-3.5" />{L("Data layers", "Couches de données")}</p>
-              <div className="flex flex-wrap gap-2">
-                <input id="facility-geojson-file" type="file" accept=".geojson,.json,application/geo+json,application/json" className="sr-only" onChange={loadFacilityGeoJson} disabled={!mapReady} aria-label={L("Load local facility GeoJSON", "Charger un GeoJSON local de l'usine")} />
-                <label htmlFor="facility-geojson-file" className={`geo-external-link min-h-8 flex-1 py-1.5 ${mapReady ? "cursor-pointer" : "cursor-not-allowed opacity-50"}`}><Upload className="h-3.5 w-3.5" />{L("Facility GeoJSON", "GeoJSON de l'usine")}</label>
-                <input id="survey-geojson-file" type="file" accept=".geojson,.json,application/geo+json,application/json" className="sr-only" onChange={loadSurveyGeoJson} disabled={!mapReady} aria-label={L("Load RFC 7946 GeoJSON", "Charger un GeoJSON RFC 7946")} />
-                <label htmlFor="survey-geojson-file" className={`geo-external-link min-h-8 flex-1 py-1.5 ${mapReady ? "cursor-pointer" : "cursor-not-allowed opacity-50"}`}><Upload className="h-3.5 w-3.5" />{L("Local GeoJSON overlay", "Couche GeoJSON locale")}</label>
-              </div>
-              <div className="mt-2 flex flex-wrap gap-2">
-                <Button type="button" size="sm" variant="outline" className="h-8 text-[10px]" onClick={downloadFacilityStarter}><FileDown className="h-3.5 w-3.5" />{L("Download place list", "Télécharger la liste")}</Button>
-                {facilityLayerName && <Button type="button" size="sm" variant="ghost" className="h-8 text-[10px]" onClick={resetFacilityData}>{L("Restore starter", "Restaurer le modèle")}</Button>}
-                {surveyLayer && <Button type="button" size="sm" variant="ghost" className="h-8 text-[10px]" onClick={removeSurveyGeoJson}>{L("Remove overlay", "Retirer la couche")}</Button>}
-              </div>
-              <p className="mt-2 text-[10px] leading-relaxed text-muted-foreground">
-                {facilityLayerName
-                  ? `${facilityLayerName} · ${L("local session only", "session locale uniquement")}`
-                  : facilityGeometryCount === 0
-                    ? L("The bundled place list is searchable; map positions appear when reviewed geometry is loaded.", "La liste de lieux intégrée est consultable ; les positions apparaîtront avec une géométrie vérifiée et chargée.")
-                    : L("Facility geometries are shown from the current local/server data source.", "Les géométries de l'usine proviennent des données locales/serveur actuelles.")}
-              </p>
-              {surveyLayer && <p className="mt-1 text-[10px] text-muted-foreground">{surveyLayer.name} · {surveyLayer.featureCount.toLocaleString()} {L("features", "entités")}</p>}
-              {facilityError && <p className="mt-2 text-[10px] text-destructive" role="alert">{facilityError}</p>}
-              {surveyError && <p className="mt-2 text-[10px] text-destructive" role="alert">{surveyError}</p>}
+            <div className="mt-3 flex flex-wrap gap-2">
+              <input id="facility-geojson-file" type="file" accept=".geojson,.json,application/geo+json,application/json" className="sr-only" onChange={loadFacilityGeoJson} disabled={!mapReady} aria-label={L("Load local facility GeoJSON", "Charger un GeoJSON local de l'usine")} />
+              <label htmlFor="facility-geojson-file" className={`geo-file-action ${mapReady ? "" : "is-disabled"}`}><Upload className="h-3.5 w-3.5" />{L("Facility GeoJSON", "GeoJSON de l'usine")}</label>
+              <input id="survey-geojson-file" type="file" accept=".geojson,.json,application/geo+json,application/json" className="sr-only" onChange={loadSurveyGeoJson} disabled={!mapReady} aria-label={L("Load RFC 7946 GeoJSON", "Charger un GeoJSON RFC 7946")} />
+              <label htmlFor="survey-geojson-file" className={`geo-file-action ${mapReady ? "" : "is-disabled"}`}><Upload className="h-3.5 w-3.5" />{L("Local GeoJSON overlay", "Couche GeoJSON locale")}</label>
             </div>
-
+            <div className="mt-2 flex flex-wrap gap-2">
+              <Button type="button" size="sm" variant="outline" className="h-8 text-[10px]" onClick={downloadFacilityStarter}><FileDown className="h-3.5 w-3.5" />{L("Download candidate list", "Télécharger la liste candidate")}</Button>
+              {facilityLayerName && <Button type="button" size="sm" variant="ghost" className="h-8 text-[10px]" onClick={resetFacilityData}>{L("Restore bundled data", "Restaurer les données intégrées")}</Button>}
+              {surveyLayer && <Button type="button" size="sm" variant="ghost" className="h-8 text-[10px]" onClick={removeSurveyGeoJson}>{L("Remove overlay", "Retirer la couche")}</Button>}
+            </div>
+            <p className="mt-2 text-[10px] leading-relaxed text-muted-foreground">
+              {facilityLayerName
+                ? `${facilityLayerName} · ${L("local session only", "session locale uniquement")}`
+                : facilityGeometryCount === 0
+                  ? L("Bundled data contains searchable candidates but no georeferenced positions. Load reviewed geometry to render structures, points and labels.", "Les données intégrées contiennent des candidats consultables mais aucune position géoréférencée. Chargez une géométrie vérifiée pour afficher structures, points et étiquettes.")
+                  : L("Facility geometry comes from the current local/server source. Review its provenance before use.", "La géométrie provient de la source locale/serveur actuelle. Vérifiez sa provenance avant utilisation.")}
+            </p>
+            {surveyLayer && <p className="mt-1 text-[10px] text-muted-foreground">{surveyLayer.name} · {surveyLayer.featureCount.toLocaleString()} {L("features", "entités")}</p>}
+            {facilityError && <p className="mt-2 text-[10px] text-destructive" role="alert">{facilityError}</p>}
+            {surveyError && <p className="mt-2 text-[10px] text-destructive" role="alert">{surveyError}</p>}
             <details className="mt-3 border-t border-border pt-3">
-              <summary className="cursor-pointer select-none text-[10px] font-semibold text-muted-foreground">{L("Reference and accuracy", "Référence et précision")}</summary>
-              <p className="mt-2 font-mono text-[11px] tabular-nums">{formatCoordinatePair(GNL1Z_REFERENCE_POINT)}</p>
-              <p className="mt-1 text-[10px] leading-relaxed text-muted-foreground">{L("This supplied map reference is not a surveyed boundary, entrance, building or equipment location. Six decimal places describe coordinate resolution, not positional accuracy. Do not use this view for field navigation, work permits, isolation or emergency response.", "Ce point cartographique fourni n'est pas une limite levée, une entrée, un bâtiment ou un équipement. Six décimales décrivent la résolution, pas la précision. N'utilisez pas cette vue pour la navigation terrain, les permis de travail, les consignations ou les urgences.")}</p>
+              <summary className="cursor-pointer text-[10px] font-semibold text-muted-foreground">{L("Reference and accuracy", "Référence et précision")}</summary>
+              <p className="mt-2 font-mono text-[10px] tabular-nums">{formatCoordinatePair(GNL1Z_REFERENCE_POINT)}</p>
+              <p className="mt-1 text-[10px] leading-relaxed text-muted-foreground">{L("This map-view center is not a surveyed control point, site boundary, entrance, building, or equipment coordinate. Six decimal places express coordinate resolution, not positional accuracy. Do not use it for field navigation, work permits, isolation, or emergency response.", "Ce centre de vue n'est ni un point de contrôle levé, ni une limite, entrée, bâtiment ou coordonnée d'équipement. Ne l'utilisez pas pour la navigation terrain, les permis, les consignations ou les urgences.")}</p>
             </details>
-          </section>
+          </details>
+        </section>
 
         {selectedFeature && (
-          <div className="absolute bottom-16 left-3 z-[8] max-w-[min(24rem,calc(100%-1.5rem))] rounded-lg border border-border bg-background/95 px-3 py-2 shadow-lg backdrop-blur" role="status">
+          <div className="geo-feature-toast" role="status">
             <p className="truncate text-xs font-medium">{selectedFeature.sourceName}</p>
             {Object.entries(selectedFeature.properties).slice(0, 2).map(([key, value]) => (
               <p key={key} className="mt-1 truncate font-mono text-[10px] text-muted-foreground">{key}: {propertyLabel(value)}</p>
             ))}
-            <p className="mt-1 text-[9px] text-muted-foreground">{L("Local feature · not matched to the asset register", "Entité locale · non rapprochée du registre des actifs")}</p>
+            <p className="mt-1 text-[9px] text-muted-foreground">{L("Local overlay feature · not matched to the register", "Entité locale · non rapprochée du registre")}</p>
           </div>
         )}
 
-        <div className="pointer-events-none absolute bottom-3 left-3 z-[7] flex max-w-[calc(100%-5rem)] flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background/95 px-2.5 py-1.5 font-mono text-[10px] text-foreground shadow backdrop-blur">
-            <Building2 className="h-3 w-3 text-primary" />
-            {facilityGeometryCount === 0
-              ? `${facilityData.features.length.toLocaleString()} ${L("searchable places · positions not mapped", "lieux consultables · positions non localisées")}`
-              : `${facilityData.features.length.toLocaleString()} ${L("places ·", "lieux ·")} ${facilityGeometryCount} ${L("mapped", "localisés")}`}
-          </span>
-          <span className="rounded-md border border-border bg-background/95 px-2.5 py-1.5 font-mono text-[10px] text-muted-foreground shadow backdrop-blur">{formatCoordinatePair(view)} · z {view.zoom.toFixed(1)}</span>
+        <div className="geo-map-readout" aria-label={L("Map camera readout", "Lecture de la caméra cartographique")}>
+          <span className="geo-readout-status"><span className="geo-status-dot" aria-hidden="true" />{facilityGeometryCount === 0
+            ? `${facilityData.features.length.toLocaleString()} ${L("searchable places · positions not mapped", "lieux consultables · positions non localisées")}`
+            : `${facilityGeometryCount} ${L("mapped features", "entités localisées")}`}</span>
+          <span className="geo-readout-camera" title={L("Viewport coordinates are not surveyed asset coordinates", "Les coordonnées de la vue ne sont pas des coordonnées d'actifs levées")}>{L("VIEW", "VUE")} {formatCoordinatePair(view)} · Z {view.zoom.toFixed(1)} · P {Math.round(view.pitch)}° · B {Math.round(view.bearing)}°</span>
         </div>
 
         {selectedPoint && (
-          <div className="absolute bottom-14 left-3 z-[8] flex items-center gap-1 rounded-lg border border-cyan-500/30 bg-background/95 p-1 shadow-lg backdrop-blur">
-            <Navigation className="ml-1 h-3.5 w-3.5 text-cyan-600" />
-            <span className="px-1 font-mono text-[10px] text-foreground">{formatCoordinatePair(selectedPoint)}</span>
-            <Button type="button" variant="ghost" size="icon" className="h-7 w-7" onClick={() => copyCoordinates(selectedPoint)} aria-label={L("Copy selected coordinates", "Copier les coordonnées sélectionnées")}><Copy className="h-3.5 w-3.5" /></Button>
-            <Button type="button" variant="ghost" size="icon" className="h-7 w-7" onClick={() => setSelectedPoint(null)} aria-label={L("Clear selected pin", "Effacer le point sélectionné")}><X className="h-3.5 w-3.5" /></Button>
+          <div className="geo-pin-chip">
+            <Navigation className="h-3.5 w-3.5 shrink-0 text-cyan-500" />
+            <span className="font-mono text-[10px] tabular-nums">{formatCoordinatePair(selectedPoint)}</span>
+            <button type="button" onClick={() => copyCoordinates(selectedPoint)} aria-label={L("Copy selected coordinates", "Copier les coordonnées sélectionnées")} title={L("Copy coordinates", "Copier les coordonnées")}><Copy className="h-3.5 w-3.5" /></button>
+            <button type="button" onClick={() => setSelectedPoint(null)} aria-label={L("Clear selected pin", "Effacer le point sélectionné")} title={L("Clear selected pin", "Effacer le point sélectionné")}><X className="h-3.5 w-3.5" /></button>
           </div>
         )}
 
         <p className="sr-only" aria-live="polite">{copyMessage}</p>
         <FacilityAssetDrawer
           asset={selectedAssetForDrawer}
+          equipment={selectedEquipment}
+          pin={selectedPoint}
+          quickNotes={quickNotesForSelection}
           persistenceState={persistenceState === "connected" && selectedAssetId && !remoteAssetIds.has(selectedAssetId) ? "offline" : persistenceState}
           inspectionNotes={inspectionNotes}
           inspectionNotesError={inspectionNotesError}
@@ -1078,7 +1335,10 @@ export default function GeoNavigation() {
           isAddingNote={isAddingInspectionNote}
           onSaveAudit={saveFacilityAudit}
           onAddInspectionNote={addInspectionNote}
-          onClose={() => setSelectedAsset(null)}
+          onAddQuickNote={addQuickNote}
+          onShare={copyViewLink}
+          onClearPin={() => setSelectedPoint(null)}
+          onClose={() => { setSelectedAsset(null); setSelectedEquipment(null); setSelectedPoint(null); }}
         />
       </section>
     </div>

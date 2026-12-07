@@ -33,6 +33,7 @@ export interface FacilityAssetProperties {
   geometry_control_count?: number | null;
   capacity_value?: number | null;
   capacity_unit?: string | null;
+  elevation_m?: number | null;
   service_description?: string | null;
   dimensions?: Record<string, unknown>;
   integrity_status?: FacilityIntegrityStatus;

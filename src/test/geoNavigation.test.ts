@@ -1,9 +1,13 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
+  DEFAULT_GEO_BEARING,
+  DEFAULT_GEO_PITCH,
   DEFAULT_GEO_ZOOM,
   GNL1Z_REFERENCE_POINT,
+  MAX_GEO_PITCH,
   MAX_GEO_ZOOM,
+  MIN_GEO_PITCH,
   MIN_GEO_ZOOM,
   formatCoordinatePair,
   geoLibreUrl,
@@ -46,15 +50,19 @@ describe("geographic navigation coordinates", () => {
     expect(mapViewFromParams(new URLSearchParams())).toEqual({
       ...GNL1Z_REFERENCE_POINT,
       zoom: DEFAULT_GEO_ZOOM,
+      pitch: DEFAULT_GEO_PITCH,
+      bearing: DEFAULT_GEO_BEARING,
       terrain3d: false,
     });
   });
 
   it("reads a shared view and clamps unsafe zoom values", () => {
-    const view = mapViewFromParams(new URLSearchParams("lat=35.8&lon=-0.2&zoom=99&terrain=1"));
-    expect(view).toEqual({ lat: 35.8, lon: -0.2, zoom: MAX_GEO_ZOOM, terrain3d: true });
+    const view = mapViewFromParams(new URLSearchParams("lat=35.8&lon=-0.2&zoom=99&pitch=88&bearing=361&terrain=1"));
+    expect(view).toEqual({ lat: 35.8, lon: -0.2, zoom: MAX_GEO_ZOOM, pitch: MAX_GEO_PITCH, bearing: 1, terrain3d: true });
     expect(mapViewFromParams(new URLSearchParams("lat=91&lon=0&zoom=1")).zoom).toBe(MIN_GEO_ZOOM);
     expect(mapViewFromParams(new URLSearchParams("lat=91&lon=0")).lat).toBe(GNL1Z_REFERENCE_POINT.lat);
+    expect(mapViewFromParams(new URLSearchParams("pitch=-4&bearing=-181")).pitch).toBe(MIN_GEO_PITCH);
+    expect(mapViewFromParams(new URLSearchParams("pitch=-4&bearing=-181")).bearing).toBe(179);
     expect(mapViewFromParams(new URLSearchParams("zoom=")).zoom).toBe(DEFAULT_GEO_ZOOM);
   });
 
@@ -65,8 +73,8 @@ describe("geographic navigation coordinates", () => {
 
   it("keeps map sharing explicit and formats readable coordinates", () => {
     expect(formatCoordinatePair(GNL1Z_REFERENCE_POINT)).toBe("35.807734, -0.266063");
-    expect(geoViewQuery({ lat: 35.807734, lon: -0.266063, zoom: 15.21, terrain3d: true }, { lat: 35.8, lon: -0.2 }))
-      .toBe("lat=35.807734&lon=-0.266063&zoom=15.21&terrain=1&pinLat=35.800000&pinLon=-0.200000");
+    expect(geoViewQuery({ lat: 35.807734, lon: -0.266063, zoom: 15.21, pitch: 54, bearing: -16, terrain3d: true }, { lat: 35.8, lon: -0.2 }, "810-I-901", "X01-E-501"))
+      .toBe("lat=35.807734&lon=-0.266063&zoom=15.21&pitch=54.0&bearing=-16.0&terrain=1&pinLat=35.800000&pinLon=-0.200000&asset=810-I-901&tag=X01-E-501");
   });
 
   it("builds external reference links from validated coordinates", () => {
