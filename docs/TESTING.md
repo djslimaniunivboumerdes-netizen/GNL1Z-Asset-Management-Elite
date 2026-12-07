@@ -15,11 +15,11 @@ node scripts/audit-documents.mjs    # static document exposure report (read-only
 
 | Metric | Value |
 |---|---|
-| Test files | 44 |
-| Tests | 377 |
+| Test files | 47 |
+| Tests | 413 |
 | Typecheck | clean (`tsc -b`) |
 | Lint | clean (0 errors, 7 pre-existing warnings) |
-| Build | PWA with 111 precache entries |
+| Build | PWA with 115 precache entries |
 
 ## What is covered
 
@@ -34,6 +34,8 @@ node scripts/audit-documents.mjs    # static document exposure report (read-only
 | Drawing provenance from both the instrument and the P&ID viewer | `drawingProvenance.test.tsx` |
 | Assistant instrument answers: sources, gaps, no exact-sheet claim, no leak | `assistantInstrument.test.ts`, `aiAgentEndpoint.test.ts` |
 | Classification parity between the migration script and the app | `documentClassParity.test.ts` |
+| Coordinate parsing, bounds, shared map views, external links and tile CSP | `geoNavigation.test.ts` |
+| Local GeoJSON validation, WGS 84 bounds, feature caps and unsupported CRS rejection | `surveyGeoJson.test.ts` |
 | Equipment register integrity | `equipmentData.test.ts` |
 | Reliability KPIs (MTBF/MTTR/availability) | `reliability.test.ts` |
 | Assistant knowledge, citations, verified/unverified split | `assistantKnowledge.test.ts`, `aiAgentEndpoint.test.ts` |
@@ -49,7 +51,35 @@ node scripts/audit-documents.mjs    # static document exposure report (read-only
 `pidConnections.test.tsx`, `instruments.test.tsx` (card drawings, Locate dialog,
 `?unit=NN`, "has a drawing" filter), `alertWorkflow.test.tsx`,
 `equipmentDetail.test.tsx`, plus page-level coverage of loading, empty and error
-states.
+states. `geoNavigationPage.test.tsx` mocks MapLibre to check the reference,
+coordinate search, temporary pin, terrain toggle, shared-view startup, local
+GeoJSON rendering, and the size-limit guard.
+
+### Geographic navigation (manual browser procedure)
+
+The map depends on live third-party tiles, so unit tests cover coordinate
+parsing and safe URL handling; browser rendering is not verified in this
+headless stack. With the app running:
+
+1. Open `/geo`; confirm the reference point is `35.807734, -0.266063` and the
+   page says it is not survey-verified.
+2. Search `35.807734, -0.266063`; confirm a temporary cyan pin appears and is
+   explicitly not matched to an asset. Try `91, 0` and confirm it is rejected.
+3. Pan/zoom, use the 2D/3D terrain control, and verify the 3D label says
+   regional terrain (not a plant model).
+4. Copy a view link, open it in a new tab, and check center, zoom, and optional
+   pin survive in the URL.
+5. Open the GeoLibre and OpenStreetMap links; check that the coordinates match
+   the selected point and that both open in a separate tab.
+6. Toggle the app language to French. Verify the caveats, controls, and
+   selected-point labels remain readable.
+7. If an approved sample layer is available, load a small RFC 7946 WGS 84
+   GeoJSON file; check its points/polygons and properties, then remove it. Try
+   a file with a legacy `crs` declaration and confirm it is rejected. No file
+   should be uploaded to a server.
+
+The open-source base map and terrain require internet access. No external
+geocoder, browser geolocation, or plant GIS layer is used.
 
 ### Guard tests (regression nets, not feature tests)
 ### Staging (Supabase, `nwcpfsqsdjezkwkhxrqx`)

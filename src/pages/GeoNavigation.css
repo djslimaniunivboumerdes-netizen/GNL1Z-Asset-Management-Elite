@@ -1,0 +1,104 @@
+.geo-map .maplibregl-canvas-container,
+.geo-map .maplibregl-canvas {
+  outline: none;
+}
+
+.geo-map .maplibregl-ctrl-attrib {
+  max-width: min(85vw, 340px);
+  border-radius: 0.45rem 0 0 0;
+  background: hsl(var(--background) / 0.92);
+  color: hsl(var(--muted-foreground));
+  font: 10px/1.4 var(--font-body);
+  backdrop-filter: blur(8px);
+}
+
+.geo-map .maplibregl-ctrl-attrib a {
+  color: hsl(var(--primary));
+}
+
+.geo-marker {
+  position: relative;
+  display: block;
+  width: 17px;
+  height: 17px;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 7px rgb(15 23 42 / 0.55);
+}
+
+.geo-marker-site {
+  border-radius: 9999px;
+  background: #f97316;
+}
+
+.geo-marker-site::before {
+  position: absolute;
+  inset: -8px;
+  border: 1px solid rgb(249 115 22 / 0.85);
+  border-radius: 9999px;
+  content: "";
+  animation: geo-pulse 2.2s ease-out infinite;
+}
+
+.geo-marker-selected {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: #06b6d4;
+  transform: rotate(45deg);
+}
+
+@keyframes geo-pulse {
+  0% { transform: scale(0.65); opacity: 0.9; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .geo-marker-site::before { animation: none; }
+}
+
+.geo-control-button {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  color: hsl(var(--foreground));
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.geo-control-button:hover:not(:disabled) {
+  background: hsl(var(--muted));
+  color: hsl(var(--primary));
+}
+
+.geo-control-button:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: -2px;
+}
+
+.geo-control-button:disabled { opacity: 0.45; }
+
+.geo-external-link {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.5rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.55rem;
+  padding: 0.55rem 0.7rem;
+  color: hsl(var(--foreground));
+  font-size: 0.72rem;
+  font-weight: 600;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.geo-external-link:hover {
+  border-color: hsl(var(--primary) / 0.45);
+  background: hsl(var(--muted) / 0.65);
+}
+
+.geo-external-link:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
