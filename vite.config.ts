@@ -174,6 +174,8 @@ export default defineConfig({
           ui: ["@radix-ui/react-dialog", "@radix-ui/react-dropdown-menu", "@radix-ui/react-tooltip"],
           query: ["@tanstack/react-query"],
           charts: ["recharts"],
+          maplibre: ["maplibre-gl"],
+          three: ["three"],
           database: ["./src/data/gnl1z_database.json"],
         },
       },

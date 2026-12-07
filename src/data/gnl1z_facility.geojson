@@ -1,0 +1,1971 @@
+{
+  "type": "FeatureCollection",
+  "name": "gnl1z_facility",
+  "metadata": {
+    "schema_version": "1.0",
+    "crs": "RFC 7946 WGS 84 longitude/latitude (EPSG:4326 axis order longitude, latitude)",
+    "data_status": "ATTRIBUTE STARTER ONLY — no facility geometry is georeferenced or survey verified",
+    "reference_view_center_lon_lat": [
+      -0.266063,
+      35.807734
+    ],
+    "reference_point_status": "User-provided map view center only; it is not a control point, asset coordinate, datum, surveyed boundary, or positional accuracy claim.",
+    "geometry_notice": "All starter features intentionally have geometry:null. No WGS 84 asset coordinates or footprints have been inferred. Digitize the drawing locally in QGIS after the documented control-point process; do not use the reference view center as an asset coordinate.",
+    "height_notice": "All 104 placeholder heights are display-only; four 15 m lattice-light-tower heights are drawing-verified from 30-810-2. No placeholder is an engineering dimension.",
+    "processing_notice": "Facility data is bundled locally and is not sent to map tile providers. Basemap/terrain tile requests may disclose only the visible viewport.",
+    "register_notice": "DS-00-000-001 Rev 3 was referenced in drawing notes but not supplied. Applicable equipment tag/register cross-check remains pending.",
+    "asset_identity_notice": "Asset IDs and names are preliminary drawing/OCR candidates unless explicitly confirmed against a controlled drawing. Equipment-register cross-check is pending.",
+    "drawing_revisions": {
+      "30-1": "Rev 7",
+      "30-040-1": "Rev 6",
+      "30-810-2": "Rev 7",
+      "other cited sheets": "Revision not independently confirmed in the current starter; check controlled title blocks before digitization."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "TRAIN-100",
+      "properties": {
+        "asset_id": "TRAIN-100",
+        "name": "Liquefaction Train 100",
+        "category": "liquefaction",
+        "sheet_ref": "30-1 Rev 7;85-X00-1",
+        "height_m": 12,
+        "height_source": "placeholder",
+        "notes": "Illustrative group footprint only; the plan labels trains 100–600. No single equipment tag, surveyed boundary, height or asset coordinate is supplied. Replace geometry and height from approved GIS/as-built sources.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "TRAIN-200",
+      "properties": {
+        "asset_id": "TRAIN-200",
+        "name": "Liquefaction Train 200",
+        "category": "liquefaction",
+        "sheet_ref": "30-1 Rev 7;85-X00-1",
+        "height_m": 12,
+        "height_source": "placeholder",
+        "notes": "Illustrative group footprint only; the plan labels trains 100–600. No single equipment tag, surveyed boundary, height or asset coordinate is supplied. Replace geometry and height from approved GIS/as-built sources.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "TRAIN-300",
+      "properties": {
+        "asset_id": "TRAIN-300",
+        "name": "Liquefaction Train 300",
+        "category": "liquefaction",
+        "sheet_ref": "30-1 Rev 7;85-X00-1",
+        "height_m": 12,
+        "height_source": "placeholder",
+        "notes": "Illustrative group footprint only; the plan labels trains 100–600. No single equipment tag, surveyed boundary, height or asset coordinate is supplied. Replace geometry and height from approved GIS/as-built sources.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "TRAIN-400",
+      "properties": {
+        "asset_id": "TRAIN-400",
+        "name": "Liquefaction Train 400",
+        "category": "liquefaction",
+        "sheet_ref": "30-1 Rev 7;85-X00-1",
+        "height_m": 12,
+        "height_source": "placeholder",
+        "notes": "Illustrative group footprint only; the plan labels trains 100–600. No single equipment tag, surveyed boundary, height or asset coordinate is supplied. Replace geometry and height from approved GIS/as-built sources.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "TRAIN-500",
+      "properties": {
+        "asset_id": "TRAIN-500",
+        "name": "Liquefaction Train 500",
+        "category": "liquefaction",
+        "sheet_ref": "30-1 Rev 7;85-X00-1",
+        "height_m": 12,
+        "height_source": "placeholder",
+        "notes": "Illustrative group footprint only; the plan labels trains 100–600. No single equipment tag, surveyed boundary, height or asset coordinate is supplied. Replace geometry and height from approved GIS/as-built sources.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "TRAIN-600",
+      "properties": {
+        "asset_id": "TRAIN-600",
+        "name": "Liquefaction Train 600",
+        "category": "liquefaction",
+        "sheet_ref": "30-1 Rev 7;85-X00-1",
+        "height_m": 12,
+        "height_source": "placeholder",
+        "notes": "Illustrative group footprint only; the plan labels trains 100–600. No single equipment tag, surveyed boundary, height or asset coordinate is supplied. Replace geometry and height from approved GIS/as-built sources.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "810-I-901",
+      "properties": {
+        "asset_id": "810-I-901",
+        "name": "LNG Storage Tank 810-I-901",
+        "category": "storage",
+        "sheet_ref": "30-1 Rev 7",
+        "height_m": 24,
+        "height_source": "placeholder",
+        "notes": "Three LNG tank footprints are shown on 30-1. Radius and extrusion height here are visual placeholders, not drawing dimensions or capacity. Position is schematic and is not matched to imagery.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "810-I-902",
+      "properties": {
+        "asset_id": "810-I-902",
+        "name": "LNG Storage Tank 810-I-902",
+        "category": "storage",
+        "sheet_ref": "30-1 Rev 7",
+        "height_m": 24,
+        "height_source": "placeholder",
+        "notes": "Three LNG tank footprints are shown on 30-1. Radius and extrusion height here are visual placeholders, not drawing dimensions or capacity. Position is schematic and is not matched to imagery.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "810-I-903",
+      "properties": {
+        "asset_id": "810-I-903",
+        "name": "LNG Storage Tank 810-I-903",
+        "category": "storage",
+        "sheet_ref": "30-1 Rev 7",
+        "height_m": 24,
+        "height_source": "placeholder",
+        "notes": "Three LNG tank footprints are shown on 30-1. Radius and extrusion height here are visual placeholders, not drawing dimensions or capacity. Position is schematic and is not matched to imagery.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "070-D-204",
+      "properties": {
+        "asset_id": "070-D-204",
+        "name": "LNG Storage Flare",
+        "category": "admin_safety",
+        "sheet_ref": "30-1 Rev 7",
+        "height_m": 38,
+        "height_source": "placeholder",
+        "notes": "The overall plan labels LNG storage flare 070-D-204. Footprint, height and location in this starter are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "060-D-319",
+      "properties": {
+        "asset_id": "060-D-319",
+        "name": "Power Generation Boiler 060-D-319",
+        "category": "utilities",
+        "sheet_ref": "30-060-1",
+        "height_m": 15,
+        "height_source": "placeholder",
+        "notes": "Boiler package tag/service appears on the power-generation plot plan. Footprint and height are display placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "060-D-320",
+      "properties": {
+        "asset_id": "060-D-320",
+        "name": "Power Generation Boiler 060-D-320",
+        "category": "utilities",
+        "sheet_ref": "30-060-1",
+        "height_m": 15,
+        "height_source": "placeholder",
+        "notes": "Boiler package tag/service appears on the power-generation plot plan. Footprint and height are display placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "060-D-322",
+      "properties": {
+        "asset_id": "060-D-322",
+        "name": "Power Generation Boiler 060-D-322",
+        "category": "utilities",
+        "sheet_ref": "30-060-1",
+        "height_m": 15,
+        "height_source": "placeholder",
+        "notes": "Boiler package tag/service appears on the power-generation plot plan. Footprint and height are display placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "061-D-321",
+      "properties": {
+        "asset_id": "061-D-321",
+        "name": "Power Generation Boiler 061-D-321",
+        "category": "utilities",
+        "sheet_ref": "30-060-1",
+        "height_m": 15,
+        "height_source": "placeholder",
+        "notes": "Boiler package tag/service appears on the power-generation plot plan. Footprint and height are display placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "710-D-326",
+      "properties": {
+        "asset_id": "710-D-326",
+        "name": "MHI Steam Boiler 710-D-326",
+        "category": "utilities",
+        "sheet_ref": "30-700-1",
+        "height_m": 17,
+        "height_source": "placeholder",
+        "notes": "Boiler package tag appears on 30-700-1. Extrusion is a visual placeholder; the sheet does not provide a verified equipment height.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "760-D-325",
+      "properties": {
+        "asset_id": "760-D-325",
+        "name": "MHI Steam Boiler 760-D-325",
+        "category": "utilities",
+        "sheet_ref": "30-700-1",
+        "height_m": 17,
+        "height_source": "placeholder",
+        "notes": "Boiler package tag appears on 30-700-1. Extrusion is a visual placeholder; the sheet does not provide a verified equipment height.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "740-D-324",
+      "properties": {
+        "asset_id": "740-D-324",
+        "name": "MHI Steam Boiler 740-D-324",
+        "category": "utilities",
+        "sheet_ref": "30-700-1",
+        "height_m": 17,
+        "height_source": "placeholder",
+        "notes": "Boiler package tag appears on 30-700-1. Extrusion is a visual placeholder; the sheet does not provide a verified equipment height.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "720-D-323",
+      "properties": {
+        "asset_id": "720-D-323",
+        "name": "MHI Steam Boiler 720-D-323",
+        "category": "utilities",
+        "sheet_ref": "30-700-1",
+        "height_m": 17,
+        "height_source": "placeholder",
+        "notes": "Boiler package tag appears on 30-700-1. Extrusion is a visual placeholder; the sheet does not provide a verified equipment height.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "7X0-D-301",
+      "properties": {
+        "asset_id": "7X0-D-301",
+        "name": "On-site Steam Boiler 7X0-D-301",
+        "category": "utilities",
+        "sheet_ref": "30-7X0-1",
+        "height_m": 15,
+        "height_source": "placeholder",
+        "notes": "The drawing labels this on-site steam-generation area as one train only. Footprint and height are visual placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "7X0-D-302",
+      "properties": {
+        "asset_id": "7X0-D-302",
+        "name": "On-site Steam Boiler 7X0-D-302",
+        "category": "utilities",
+        "sheet_ref": "30-7X0-1",
+        "height_m": 15,
+        "height_source": "placeholder",
+        "notes": "The drawing labels this on-site steam-generation area as one train only. Footprint and height are visual placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "7X0-D-303",
+      "properties": {
+        "asset_id": "7X0-D-303",
+        "name": "On-site Steam Boiler 7X0-D-303",
+        "category": "utilities",
+        "sheet_ref": "30-7X0-1",
+        "height_m": 15,
+        "height_source": "placeholder",
+        "notes": "The drawing labels this on-site steam-generation area as one train only. Footprint and height are visual placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "SEA-WATER-STATION",
+      "properties": {
+        "asset_id": "SEA-WATER-STATION",
+        "name": "Sea Water Pumping Station",
+        "category": "utilities",
+        "sheet_ref": "30-040-1 Rev 6",
+        "height_m": 8,
+        "height_source": "placeholder",
+        "notes": "Intake cells, screens, settling basin and pump positions are shown on 30-040-1. This overview footprint is illustrative; it is not a surveyed facility boundary.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "041-J-601",
+      "properties": {
+        "asset_id": "041-J-601",
+        "name": "Sea-water pump position 041-J-601",
+        "category": "utilities",
+        "sheet_ref": "30-040-1 Rev 6",
+        "height_m": 2,
+        "height_source": "placeholder",
+        "notes": "Pump symbol/tag as legible on 30-040-1. Nearby 041-P labels need an equipment-list crosswalk. Point and display height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "041-J-602",
+      "properties": {
+        "asset_id": "041-J-602",
+        "name": "Sea-water pump position 041-J-602",
+        "category": "utilities",
+        "sheet_ref": "30-040-1 Rev 6",
+        "height_m": 2,
+        "height_source": "placeholder",
+        "notes": "Pump symbol/tag as legible on 30-040-1. Nearby 041-P labels need an equipment-list crosswalk. Point and display height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "041-J-603",
+      "properties": {
+        "asset_id": "041-J-603",
+        "name": "Sea-water pump position 041-J-603",
+        "category": "utilities",
+        "sheet_ref": "30-040-1 Rev 6",
+        "height_m": 2,
+        "height_source": "placeholder",
+        "notes": "Pump symbol/tag as legible on 30-040-1. Nearby 041-P labels need an equipment-list crosswalk. Point and display height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "041-J-604",
+      "properties": {
+        "asset_id": "041-J-604",
+        "name": "Sea-water pump position 041-J-604",
+        "category": "utilities",
+        "sheet_ref": "30-040-1 Rev 6",
+        "height_m": 2,
+        "height_source": "placeholder",
+        "notes": "Pump symbol/tag as legible on 30-040-1. Nearby 041-P labels need an equipment-list crosswalk. Point and display height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "041-J-605",
+      "properties": {
+        "asset_id": "041-J-605",
+        "name": "Sea-water pump position 041-J-605",
+        "category": "utilities",
+        "sheet_ref": "30-040-1 Rev 6",
+        "height_m": 2,
+        "height_source": "placeholder",
+        "notes": "Pump symbol/tag as legible on 30-040-1. Nearby 041-P labels need an equipment-list crosswalk. Point and display height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "041-J-606",
+      "properties": {
+        "asset_id": "041-J-606",
+        "name": "Sea-water pump position 041-J-606",
+        "category": "utilities",
+        "sheet_ref": "30-040-1 Rev 6",
+        "height_m": 2,
+        "height_source": "placeholder",
+        "notes": "Pump symbol/tag as legible on 30-040-1. Nearby 041-P labels need an equipment-list crosswalk. Point and display height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "FRESH-WATER-AREA",
+      "properties": {
+        "asset_id": "FRESH-WATER-AREA",
+        "name": "Fresh Water Area",
+        "category": "utilities",
+        "sheet_ref": "30-050-1",
+        "height_m": 8,
+        "height_source": "placeholder",
+        "notes": "Area includes labelled fresh-water/deluge equipment and buildings. Group footprint and height are schematic placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "706-G-101",
+      "properties": {
+        "asset_id": "706-G-101",
+        "name": "Condensate Storage Tank 706-G-101",
+        "category": "storage",
+        "sheet_ref": "30-050-1",
+        "height_m": 10,
+        "height_source": "placeholder",
+        "notes": "Tank service/tag are labelled on 30-050-1. Capacity, diameter and height are not supplied; geometry is illustrative.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "020-I-001",
+      "properties": {
+        "asset_id": "020-I-001",
+        "name": "Deluge Water Storage Tank 020-I-001",
+        "category": "storage",
+        "sheet_ref": "30-050-1",
+        "height_m": 10,
+        "height_source": "placeholder",
+        "notes": "Tank service/tag are labelled on 30-050-1. Capacity, diameter and height are not supplied; geometry is illustrative.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "020-J-001",
+      "properties": {
+        "asset_id": "020-J-001",
+        "name": "Water deluge pump 020-J-001",
+        "category": "utilities",
+        "sheet_ref": "30-050-1",
+        "height_m": 2,
+        "height_source": "placeholder",
+        "notes": "Auxiliary/main deluge pump callout on 30-050-1; location and visual height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "020-J-002",
+      "properties": {
+        "asset_id": "020-J-002",
+        "name": "Water deluge pump 020-J-002",
+        "category": "utilities",
+        "sheet_ref": "30-050-1",
+        "height_m": 2,
+        "height_source": "placeholder",
+        "notes": "Auxiliary/main deluge pump callout on 30-050-1; location and visual height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "063-I-305",
+      "properties": {
+        "asset_id": "063-I-305",
+        "name": "48-hour Diesel Storage Tank 063-I-305",
+        "category": "storage",
+        "sheet_ref": "30-060-1",
+        "height_m": 12,
+        "height_source": "placeholder",
+        "notes": "Service/tag are labelled on 30-060-1. Capacity and tank height are not provided; footprint/extrusion are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "052-I-304",
+      "properties": {
+        "asset_id": "052-I-304",
+        "name": "Demineralized Water Tank 052-I-304",
+        "category": "storage",
+        "sheet_ref": "30-060-1",
+        "height_m": 12,
+        "height_source": "placeholder",
+        "notes": "Service/tag are labelled on 30-060-1. Capacity and tank height are not provided; footprint/extrusion are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "052-I-301",
+      "properties": {
+        "asset_id": "052-I-301",
+        "name": "Distilled Water Tank 052-I-301",
+        "category": "storage",
+        "sheet_ref": "30-060-1",
+        "height_m": 12,
+        "height_source": "placeholder",
+        "notes": "Service/tag are labelled on 30-060-1. Capacity and tank height are not provided; footprint/extrusion are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "052-I-305",
+      "properties": {
+        "asset_id": "052-I-305",
+        "name": "Distilled Water Tank 052-I-305",
+        "category": "storage",
+        "sheet_ref": "30-060-1",
+        "height_m": 12,
+        "height_source": "placeholder",
+        "notes": "Service/tag are labelled on 30-060-1. Capacity and tank height are not provided; footprint/extrusion are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "052-R-601",
+      "properties": {
+        "asset_id": "052-R-601",
+        "name": "Desalination Evaporator Unit A (052-R-601)",
+        "category": "utilities",
+        "sheet_ref": "30-060-1",
+        "height_m": 7,
+        "height_source": "placeholder",
+        "notes": "Desalination evaporator label/tag appears on 30-060-1. The drawn sequence has a gap; verify against the controlled equipment list. Geometry/height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "052-R-602",
+      "properties": {
+        "asset_id": "052-R-602",
+        "name": "Desalination Evaporator Unit B (052-R-602)",
+        "category": "utilities",
+        "sheet_ref": "30-060-1",
+        "height_m": 7,
+        "height_source": "placeholder",
+        "notes": "Desalination evaporator label/tag appears on 30-060-1. The drawn sequence has a gap; verify against the controlled equipment list. Geometry/height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "052-R-603",
+      "properties": {
+        "asset_id": "052-R-603",
+        "name": "Desalination Evaporator Unit C (052-R-603)",
+        "category": "utilities",
+        "sheet_ref": "30-060-1",
+        "height_m": 7,
+        "height_source": "placeholder",
+        "notes": "Desalination evaporator label/tag appears on 30-060-1. The drawn sequence has a gap; verify against the controlled equipment list. Geometry/height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "052-R-605",
+      "properties": {
+        "asset_id": "052-R-605",
+        "name": "Desalination Evaporator Unit D (052-R-605)",
+        "category": "utilities",
+        "sheet_ref": "30-060-1",
+        "height_m": 7,
+        "height_source": "placeholder",
+        "notes": "Desalination evaporator label/tag appears on 30-060-1. The drawn sequence has a gap; verify against the controlled equipment list. Geometry/height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "052-R-606",
+      "properties": {
+        "asset_id": "052-R-606",
+        "name": "Desalination Evaporator Unit E (052-R-606)",
+        "category": "utilities",
+        "sheet_ref": "30-060-1",
+        "height_m": 7,
+        "height_source": "placeholder",
+        "notes": "Desalination evaporator label/tag appears on 30-060-1. The drawn sequence has a gap; verify against the controlled equipment list. Geometry/height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "052-R-607",
+      "properties": {
+        "asset_id": "052-R-607",
+        "name": "Desalination Evaporator Unit F (052-R-607)",
+        "category": "utilities",
+        "sheet_ref": "30-060-1",
+        "height_m": 7,
+        "height_source": "placeholder",
+        "notes": "Desalination evaporator label/tag appears on 30-060-1. The drawn sequence has a gap; verify against the controlled equipment list. Geometry/height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "740-R-101",
+      "properties": {
+        "asset_id": "740-R-101",
+        "name": "Deaerator 740-R-101",
+        "category": "utilities",
+        "sheet_ref": "30-700-1",
+        "height_m": 3,
+        "height_source": "placeholder",
+        "notes": "Ancillary steam-generation equipment identified on 30-700-1. Point and display height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "740-J-101",
+      "properties": {
+        "asset_id": "740-J-101",
+        "name": "Boiler Feed Water Pump 740-J-101",
+        "category": "utilities",
+        "sheet_ref": "30-700-1",
+        "height_m": 3,
+        "height_source": "placeholder",
+        "notes": "Ancillary steam-generation equipment identified on 30-700-1. Point and display height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "740-J-102",
+      "properties": {
+        "asset_id": "740-J-102",
+        "name": "Boiler Feed Water Pump 740-J-102",
+        "category": "utilities",
+        "sheet_ref": "30-700-1",
+        "height_m": 3,
+        "height_source": "placeholder",
+        "notes": "Ancillary steam-generation equipment identified on 30-700-1. Point and display height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "740-J-103",
+      "properties": {
+        "asset_id": "740-J-103",
+        "name": "Boiler Feed Water Pump 740-J-103",
+        "category": "utilities",
+        "sheet_ref": "30-700-1",
+        "height_m": 3,
+        "height_source": "placeholder",
+        "notes": "Ancillary steam-generation equipment identified on 30-700-1. Point and display height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "740-G-101",
+      "properties": {
+        "asset_id": "740-G-101",
+        "name": "Continuous Blowdown Tank 740-G-101",
+        "category": "utilities",
+        "sheet_ref": "30-700-1",
+        "height_m": 3,
+        "height_source": "placeholder",
+        "notes": "Ancillary steam-generation equipment identified on 30-700-1. Point and display height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "740-G-102",
+      "properties": {
+        "asset_id": "740-G-102",
+        "name": "Blowdown Tank 740-G-102",
+        "category": "utilities",
+        "sheet_ref": "30-700-1",
+        "height_m": 3,
+        "height_source": "placeholder",
+        "notes": "Ancillary steam-generation equipment identified on 30-700-1. Point and display height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "7X0-R-359",
+      "properties": {
+        "asset_id": "7X0-R-359",
+        "name": "Deaerator 7X0-R-359",
+        "category": "utilities",
+        "sheet_ref": "30-7X0-1",
+        "height_m": 3,
+        "height_source": "placeholder",
+        "notes": "Ancillary equipment tag/service is labelled on 30-7X0-1. Point and display height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "X20-G-338",
+      "properties": {
+        "asset_id": "X20-G-338",
+        "name": "Closed Cooling Water Surge Tank X20-G-338",
+        "category": "utilities",
+        "sheet_ref": "30-7X0-1",
+        "height_m": 3,
+        "height_source": "placeholder",
+        "notes": "Ancillary equipment tag/service is labelled on 30-7X0-1. Point and display height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "7X0-R-332",
+      "properties": {
+        "asset_id": "7X0-R-332",
+        "name": "Hydrazine Tank 7X0-R-332",
+        "category": "utilities",
+        "sheet_ref": "30-7X0-1",
+        "height_m": 3,
+        "height_source": "placeholder",
+        "notes": "Ancillary equipment tag/service is labelled on 30-7X0-1. Point and display height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "7X0-J-369",
+      "properties": {
+        "asset_id": "7X0-J-369",
+        "name": "Boiler Feed Pump 7X0-J-369",
+        "category": "utilities",
+        "sheet_ref": "30-7X0-1",
+        "height_m": 3,
+        "height_source": "placeholder",
+        "notes": "Ancillary equipment tag/service is labelled on 30-7X0-1. Point and display height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "7X0-G-337",
+      "properties": {
+        "asset_id": "7X0-G-337",
+        "name": "HP Blowdown Tank 7X0-G-337",
+        "category": "utilities",
+        "sheet_ref": "30-7X0-1",
+        "height_m": 3,
+        "height_source": "placeholder",
+        "notes": "Ancillary equipment tag/service is labelled on 30-7X0-1. Point and display height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "LNG-PUMP-PIT",
+      "properties": {
+        "asset_id": "LNG-PUMP-PIT",
+        "name": "LNG Pump Pit",
+        "category": "utilities",
+        "sheet_ref": "30-820-1",
+        "height_m": 5,
+        "height_source": "placeholder",
+        "notes": "Pump pit boundary is drawn on 30-820-1; displayed extent is schematic and does not encode surveyed dimensions.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "820-J-901",
+      "properties": {
+        "asset_id": "820-J-901",
+        "name": "LNG Cooldown Pump 820-J-901",
+        "category": "utilities",
+        "sheet_ref": "30-820-1",
+        "height_m": 2,
+        "height_source": "placeholder",
+        "notes": "Cooldown-pump row/tag is shown on 30-820-1. Point and visual height are placeholders; verify tag/service mapping against the controlled list.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "820-J-902",
+      "properties": {
+        "asset_id": "820-J-902",
+        "name": "LNG Cooldown Pump 820-J-902",
+        "category": "utilities",
+        "sheet_ref": "30-820-1",
+        "height_m": 2,
+        "height_source": "placeholder",
+        "notes": "Cooldown-pump row/tag is shown on 30-820-1. Point and visual height are placeholders; verify tag/service mapping against the controlled list.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "820-J-903",
+      "properties": {
+        "asset_id": "820-J-903",
+        "name": "LNG Cooldown Pump 820-J-903",
+        "category": "utilities",
+        "sheet_ref": "30-820-1",
+        "height_m": 2,
+        "height_source": "placeholder",
+        "notes": "Cooldown-pump row/tag is shown on 30-820-1. Point and visual height are placeholders; verify tag/service mapping against the controlled list.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "820-J-904",
+      "properties": {
+        "asset_id": "820-J-904",
+        "name": "LNG Cooldown Pump 820-J-904",
+        "category": "utilities",
+        "sheet_ref": "30-820-1",
+        "height_m": 2,
+        "height_source": "placeholder",
+        "notes": "Cooldown-pump row/tag is shown on 30-820-1. Point and visual height are placeholders; verify tag/service mapping against the controlled list.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "820-J-905",
+      "properties": {
+        "asset_id": "820-J-905",
+        "name": "LNG Cooldown Pump 820-J-905",
+        "category": "utilities",
+        "sheet_ref": "30-820-1",
+        "height_m": 2,
+        "height_source": "placeholder",
+        "notes": "Cooldown-pump row/tag is shown on 30-820-1. Point and visual height are placeholders; verify tag/service mapping against the controlled list.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "820-J-906",
+      "properties": {
+        "asset_id": "820-J-906",
+        "name": "LNG Cooldown Pump 820-J-906",
+        "category": "utilities",
+        "sheet_ref": "30-820-1",
+        "height_m": 2,
+        "height_source": "placeholder",
+        "notes": "Cooldown-pump row/tag is shown on 30-820-1. Point and visual height are placeholders; verify tag/service mapping against the controlled list.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "823-J-908",
+      "properties": {
+        "asset_id": "823-J-908",
+        "name": "Adjacent LNG pump tag 823-J-908",
+        "category": "utilities",
+        "sheet_ref": "30-820-1",
+        "height_m": 2,
+        "height_source": "placeholder",
+        "notes": "Adjacent pump tag is legible on 30-820-1, but individual service mapping requires equipment-list confirmation.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "823-J-910",
+      "properties": {
+        "asset_id": "823-J-910",
+        "name": "Adjacent LNG pump tag 823-J-910",
+        "category": "utilities",
+        "sheet_ref": "30-820-1",
+        "height_m": 2,
+        "height_source": "placeholder",
+        "notes": "Adjacent pump tag is legible on 30-820-1, but individual service mapping requires equipment-list confirmation.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "822-E-901",
+      "properties": {
+        "asset_id": "822-E-901",
+        "name": "Derime Heater 822-E-901",
+        "category": "utilities",
+        "sheet_ref": "30-820-1",
+        "height_m": 4,
+        "height_source": "placeholder",
+        "notes": "Derime-heater tag/service is labelled on 30-820-1. Position and display height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "071-J-730",
+      "properties": {
+        "asset_id": "071-J-730",
+        "name": "Sump Pump 071-J-730",
+        "category": "utilities",
+        "sheet_ref": "30-820-1",
+        "height_m": 2,
+        "height_source": "placeholder",
+        "notes": "Sump-pump callout on 30-820-1. Position and display height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "782-G-07.67",
+      "properties": {
+        "asset_id": "782-G-07.67",
+        "name": "Gasoline Storage Tank 782-G-07.67",
+        "category": "storage",
+        "sheet_ref": "30-820-1",
+        "height_m": 9,
+        "height_source": "placeholder",
+        "notes": "Gasoline storage tank label/tag is shown on 30-820-1. Dimensions, capacity and height are not supplied; geometry is illustrative.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "072-I-701",
+      "properties": {
+        "asset_id": "072-I-701",
+        "name": "Slop Tank 072-I-701",
+        "category": "storage",
+        "sheet_ref": "30-820-1",
+        "height_m": 7,
+        "height_source": "placeholder",
+        "notes": "Slop tank label/tag is shown on 30-820-1. Geometry, capacity and height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "072-I-702",
+      "properties": {
+        "asset_id": "072-I-702",
+        "name": "Slop Tank 072-I-702",
+        "category": "storage",
+        "sheet_ref": "30-820-1",
+        "height_m": 7,
+        "height_source": "placeholder",
+        "notes": "Slop tank label/tag is shown on 30-820-1. Geometry, capacity and height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "API-SEPARATOR",
+      "properties": {
+        "asset_id": "API-SEPARATOR",
+        "name": "API Separator",
+        "category": "utilities",
+        "sheet_ref": "30-820-1",
+        "height_m": 4,
+        "height_source": "placeholder",
+        "notes": "API separator is drawn on 30-820-1. This footprint and height are display placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "072-J-723",
+      "properties": {
+        "asset_id": "072-J-723",
+        "name": "API/sludge pump equipment 072-J-723",
+        "category": "utilities",
+        "sheet_ref": "30-820-1",
+        "height_m": 2,
+        "height_source": "placeholder",
+        "notes": "Pump-out/sludge equipment label appears on 30-820-1; confirm exact duty and suffix mapping against controlled equipment list.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "072-J-724",
+      "properties": {
+        "asset_id": "072-J-724",
+        "name": "API/sludge pump equipment 072-J-724",
+        "category": "utilities",
+        "sheet_ref": "30-820-1",
+        "height_m": 2,
+        "height_source": "placeholder",
+        "notes": "Pump-out/sludge equipment label appears on 30-820-1; confirm exact duty and suffix mapping against controlled equipment list.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "072-J-725",
+      "properties": {
+        "asset_id": "072-J-725",
+        "name": "API/sludge pump equipment 072-J-725",
+        "category": "utilities",
+        "sheet_ref": "30-820-1",
+        "height_m": 2,
+        "height_source": "placeholder",
+        "notes": "Pump-out/sludge equipment label appears on 30-820-1; confirm exact duty and suffix mapping against controlled equipment list.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "072-J-726",
+      "properties": {
+        "asset_id": "072-J-726",
+        "name": "API/sludge pump equipment 072-J-726",
+        "category": "utilities",
+        "sheet_ref": "30-820-1",
+        "height_m": 2,
+        "height_source": "placeholder",
+        "notes": "Pump-out/sludge equipment label appears on 30-820-1; confirm exact duty and suffix mapping against controlled equipment list.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "072-J-727",
+      "properties": {
+        "asset_id": "072-J-727",
+        "name": "API/sludge pump equipment 072-J-727",
+        "category": "utilities",
+        "sheet_ref": "30-820-1",
+        "height_m": 2,
+        "height_source": "placeholder",
+        "notes": "Pump-out/sludge equipment label appears on 30-820-1; confirm exact duty and suffix mapping against controlled equipment list.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "LNG-LOADING-DOCK",
+      "properties": {
+        "asset_id": "LNG-LOADING-DOCK",
+        "name": "LNG Loading Dock",
+        "category": "marine_jetty",
+        "sheet_ref": "30-810-2 Rev 7",
+        "height_m": 4,
+        "height_source": "placeholder",
+        "notes": "Loading dock/berth outline is schematic. 30-810-2 labels loading arms, capstans and a combined bunker-fuel/liquid-nitrogen arm. No surveyed berth geometry is supplied.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "830-R-901",
+      "properties": {
+        "asset_id": "830-R-901",
+        "name": "LNG Loading Arm 830-R-901",
+        "category": "marine_jetty",
+        "sheet_ref": "30-810-2 Rev 7",
+        "height_m": 8,
+        "height_source": "placeholder",
+        "notes": "Arm tag sequence is read from the loading-dock drawing; confirm full count and LNG versus combined-arm duty from the controlled list. Point/height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "830-R-902",
+      "properties": {
+        "asset_id": "830-R-902",
+        "name": "LNG Loading Arm 830-R-902",
+        "category": "marine_jetty",
+        "sheet_ref": "30-810-2 Rev 7",
+        "height_m": 8,
+        "height_source": "placeholder",
+        "notes": "Arm tag sequence is read from the loading-dock drawing; confirm full count and LNG versus combined-arm duty from the controlled list. Point/height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "830-R-903",
+      "properties": {
+        "asset_id": "830-R-903",
+        "name": "LNG Loading Arm 830-R-903",
+        "category": "marine_jetty",
+        "sheet_ref": "30-810-2 Rev 7",
+        "height_m": 8,
+        "height_source": "placeholder",
+        "notes": "Arm tag sequence is read from the loading-dock drawing; confirm full count and LNG versus combined-arm duty from the controlled list. Point/height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "830-R-904",
+      "properties": {
+        "asset_id": "830-R-904",
+        "name": "LNG Loading Arm 830-R-904",
+        "category": "marine_jetty",
+        "sheet_ref": "30-810-2 Rev 7",
+        "height_m": 8,
+        "height_source": "placeholder",
+        "notes": "Arm tag sequence is read from the loading-dock drawing; confirm full count and LNG versus combined-arm duty from the controlled list. Point/height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "830-R-905",
+      "properties": {
+        "asset_id": "830-R-905",
+        "name": "LNG Loading Arm 830-R-905",
+        "category": "marine_jetty",
+        "sheet_ref": "30-810-2 Rev 7",
+        "height_m": 8,
+        "height_source": "placeholder",
+        "notes": "Arm tag sequence is read from the loading-dock drawing; confirm full count and LNG versus combined-arm duty from the controlled list. Point/height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "830-R-906",
+      "properties": {
+        "asset_id": "830-R-906",
+        "name": "LNG Loading Arm 830-R-906",
+        "category": "marine_jetty",
+        "sheet_ref": "30-810-2 Rev 7",
+        "height_m": 8,
+        "height_source": "placeholder",
+        "notes": "Arm tag sequence is read from the loading-dock drawing; confirm full count and LNG versus combined-arm duty from the controlled list. Point/height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "830-L-001",
+      "properties": {
+        "asset_id": "830-L-001",
+        "name": "Capstan 1 (830-L-001)",
+        "category": "marine_jetty",
+        "sheet_ref": "30-810-2 Rev 7",
+        "height_m": 1.5,
+        "height_source": "placeholder",
+        "notes": "Capstan number/tag series is shown on 30-810-2. Point and visual height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "830-L-002",
+      "properties": {
+        "asset_id": "830-L-002",
+        "name": "Capstan 2 (830-L-002)",
+        "category": "marine_jetty",
+        "sheet_ref": "30-810-2 Rev 7",
+        "height_m": 1.5,
+        "height_source": "placeholder",
+        "notes": "Capstan number/tag series is shown on 30-810-2. Point and visual height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "830-L-003",
+      "properties": {
+        "asset_id": "830-L-003",
+        "name": "Capstan 3 (830-L-003)",
+        "category": "marine_jetty",
+        "sheet_ref": "30-810-2 Rev 7",
+        "height_m": 1.5,
+        "height_source": "placeholder",
+        "notes": "Capstan number/tag series is shown on 30-810-2. Point and visual height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "830-L-004",
+      "properties": {
+        "asset_id": "830-L-004",
+        "name": "Capstan 4 (830-L-004)",
+        "category": "marine_jetty",
+        "sheet_ref": "30-810-2 Rev 7",
+        "height_m": 1.5,
+        "height_source": "placeholder",
+        "notes": "Capstan number/tag series is shown on 30-810-2. Point and visual height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "830-L-005",
+      "properties": {
+        "asset_id": "830-L-005",
+        "name": "Capstan 5 (830-L-005)",
+        "category": "marine_jetty",
+        "sheet_ref": "30-810-2 Rev 7",
+        "height_m": 1.5,
+        "height_source": "placeholder",
+        "notes": "Capstan number/tag series is shown on 30-810-2. Point and visual height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "830-L-006",
+      "properties": {
+        "asset_id": "830-L-006",
+        "name": "Capstan 6 (830-L-006)",
+        "category": "marine_jetty",
+        "sheet_ref": "30-810-2 Rev 7",
+        "height_m": 1.5,
+        "height_source": "placeholder",
+        "notes": "Capstan number/tag series is shown on 30-810-2. Point and visual height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "830-L-007",
+      "properties": {
+        "asset_id": "830-L-007",
+        "name": "Capstan 7 (830-L-007)",
+        "category": "marine_jetty",
+        "sheet_ref": "30-810-2 Rev 7",
+        "height_m": 1.5,
+        "height_source": "placeholder",
+        "notes": "Capstan number/tag series is shown on 30-810-2. Point and visual height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "830-L-008",
+      "properties": {
+        "asset_id": "830-L-008",
+        "name": "Capstan 8 (830-L-008)",
+        "category": "marine_jetty",
+        "sheet_ref": "30-810-2 Rev 7",
+        "height_m": 1.5,
+        "height_source": "placeholder",
+        "notes": "Capstan number/tag series is shown on 30-810-2. Point and visual height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "830-L-009",
+      "properties": {
+        "asset_id": "830-L-009",
+        "name": "Capstan 9 (830-L-009)",
+        "category": "marine_jetty",
+        "sheet_ref": "30-810-2 Rev 7",
+        "height_m": 1.5,
+        "height_source": "placeholder",
+        "notes": "Capstan number/tag series is shown on 30-810-2. Point and visual height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "830-L-010",
+      "properties": {
+        "asset_id": "830-L-010",
+        "name": "Capstan 10 (830-L-010)",
+        "category": "marine_jetty",
+        "sheet_ref": "30-810-2 Rev 7",
+        "height_m": 1.5,
+        "height_source": "placeholder",
+        "notes": "Capstan number/tag series is shown on 30-810-2. Point and visual height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "830-L-011",
+      "properties": {
+        "asset_id": "830-L-011",
+        "name": "Capstan 11 (830-L-011)",
+        "category": "marine_jetty",
+        "sheet_ref": "30-810-2 Rev 7",
+        "height_m": 1.5,
+        "height_source": "placeholder",
+        "notes": "Capstan number/tag series is shown on 30-810-2. Point and visual height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "830-L-012",
+      "properties": {
+        "asset_id": "830-L-012",
+        "name": "Capstan 12 (830-L-012)",
+        "category": "marine_jetty",
+        "sheet_ref": "30-810-2 Rev 7",
+        "height_m": 1.5,
+        "height_source": "placeholder",
+        "notes": "Capstan number/tag series is shown on 30-810-2. Point and visual height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "830-L-013",
+      "properties": {
+        "asset_id": "830-L-013",
+        "name": "Capstan 13 (830-L-013)",
+        "category": "marine_jetty",
+        "sheet_ref": "30-810-2 Rev 7",
+        "height_m": 1.5,
+        "height_source": "placeholder",
+        "notes": "Capstan number/tag series is shown on 30-810-2. Point and visual height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "830-L-014",
+      "properties": {
+        "asset_id": "830-L-014",
+        "name": "Capstan 14 (830-L-014)",
+        "category": "marine_jetty",
+        "sheet_ref": "30-810-2 Rev 7",
+        "height_m": 1.5,
+        "height_source": "placeholder",
+        "notes": "Capstan number/tag series is shown on 30-810-2. Point and visual height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "830-L-015",
+      "properties": {
+        "asset_id": "830-L-015",
+        "name": "Capstan 15 (830-L-015)",
+        "category": "marine_jetty",
+        "sheet_ref": "30-810-2 Rev 7",
+        "height_m": 1.5,
+        "height_source": "placeholder",
+        "notes": "Capstan number/tag series is shown on 30-810-2. Point and visual height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "830-L-016",
+      "properties": {
+        "asset_id": "830-L-016",
+        "name": "Capstan 16 (830-L-016)",
+        "category": "marine_jetty",
+        "sheet_ref": "30-810-2 Rev 7",
+        "height_m": 1.5,
+        "height_source": "placeholder",
+        "notes": "Capstan number/tag series is shown on 30-810-2. Point and visual height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "LIGHT-TOWER-01",
+      "properties": {
+        "asset_id": "LIGHT-TOWER-01",
+        "name": "15 m Lattice Light Tower 1",
+        "category": "marine_jetty",
+        "sheet_ref": "30-810-2 Rev 7",
+        "height_m": 15,
+        "height_source": "drawing_verified",
+        "notes": "30-810-2 states 15 m high lattice towers, typical for four. Height is drawing-verified; footprint and position remain schematic placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "LIGHT-TOWER-02",
+      "properties": {
+        "asset_id": "LIGHT-TOWER-02",
+        "name": "15 m Lattice Light Tower 2",
+        "category": "marine_jetty",
+        "sheet_ref": "30-810-2 Rev 7",
+        "height_m": 15,
+        "height_source": "drawing_verified",
+        "notes": "30-810-2 states 15 m high lattice towers, typical for four. Height is drawing-verified; footprint and position remain schematic placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "LIGHT-TOWER-03",
+      "properties": {
+        "asset_id": "LIGHT-TOWER-03",
+        "name": "15 m Lattice Light Tower 3",
+        "category": "marine_jetty",
+        "sheet_ref": "30-810-2 Rev 7",
+        "height_m": 15,
+        "height_source": "drawing_verified",
+        "notes": "30-810-2 states 15 m high lattice towers, typical for four. Height is drawing-verified; footprint and position remain schematic placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "LIGHT-TOWER-04",
+      "properties": {
+        "asset_id": "LIGHT-TOWER-04",
+        "name": "15 m Lattice Light Tower 4",
+        "category": "marine_jetty",
+        "sheet_ref": "30-810-2 Rev 7",
+        "height_m": 15,
+        "height_source": "drawing_verified",
+        "notes": "30-810-2 states 15 m high lattice towers, typical for four. Height is drawing-verified; footprint and position remain schematic placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "PROCESS-PIPE-RACK",
+      "properties": {
+        "asset_id": "PROCESS-PIPE-RACK",
+        "name": "Process Pipe Rack Corridor",
+        "category": "piping",
+        "sheet_ref": "85-X00-1",
+        "height_m": 5,
+        "height_source": "placeholder",
+        "notes": "Only a schematic corridor is represented. The plot plan does not supply surveyed 3D pipe centerlines; line and visual height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "NORTH-SOUTH-PIPE-RACK",
+      "properties": {
+        "asset_id": "NORTH-SOUTH-PIPE-RACK",
+        "name": "North/South Pipe Rack Corridor",
+        "category": "piping",
+        "sheet_ref": "30-820-1;30-810-2 Rev 7",
+        "height_m": 5,
+        "height_source": "placeholder",
+        "notes": "Corridor geometry is illustrative. Do not interpret as an individual pipeline route or as-built centerline.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "BLDG-BOILER-CONTROL",
+      "properties": {
+        "asset_id": "BLDG-BOILER-CONTROL",
+        "name": "Process Boiler Control Building / Substation 16",
+        "category": "admin_safety",
+        "sheet_ref": "30-050-1",
+        "height_m": 8,
+        "height_source": "placeholder",
+        "notes": "Building/substation function is labelled on the plan; no height or exact WGS 84 boundary is given.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "BLDG-POWER-SWITCHGEAR",
+      "properties": {
+        "asset_id": "BLDG-POWER-SWITCHGEAR",
+        "name": "Power Switchgear Building / Substation 5 (012-B-721)",
+        "category": "admin_safety",
+        "sheet_ref": "30-060-1",
+        "height_m": 8,
+        "height_source": "placeholder",
+        "notes": "Building tag/function appears on 30-060-1. Geometry and height are placeholders.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "BLDG-GUARDHOUSE",
+      "properties": {
+        "asset_id": "BLDG-GUARDHOUSE",
+        "name": "Guard House / Entry Security Buildings",
+        "category": "admin_safety",
+        "sheet_ref": "30-1 Rev 7",
+        "height_m": 8,
+        "height_source": "placeholder",
+        "notes": "Functional building labels appear on the overall plan; no individual asset tag or height is supplied.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "BLDG-FIRE-BRIGADE",
+      "properties": {
+        "asset_id": "BLDG-FIRE-BRIGADE",
+        "name": "Fire Brigade Building",
+        "category": "admin_safety",
+        "sheet_ref": "30-1 Rev 7",
+        "height_m": 8,
+        "height_source": "placeholder",
+        "notes": "Functional building label appears on the overall plan; no individual asset tag or height is supplied.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "id": "BLDG-CONTROL-ROOMS",
+      "properties": {
+        "asset_id": "BLDG-CONTROL-ROOMS",
+        "name": "Train Process Control Rooms",
+        "category": "admin_safety",
+        "sheet_ref": "30-1 Rev 7;85-X00-1",
+        "height_m": 8,
+        "height_source": "placeholder",
+        "notes": "Several train control rooms are identified; one group footprint is used only for the starter. No height is supplied.",
+        "location_source": "pending_qgis_digitization",
+        "location_status": "not_georeferenced",
+        "register_verification": "DS-00-000-001 Rev 3 is not supplied; applicable tag/asset cross-check is pending.",
+        "identity_status": "preliminary_candidate; verify against controlled drawing and register"
+      },
+      "geometry": null
+    }
+  ]
+}

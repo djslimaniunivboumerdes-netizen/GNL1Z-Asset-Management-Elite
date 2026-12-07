@@ -42,8 +42,15 @@ vi.mock("maplibre-gl", () => {
     removeLayer(id: string) { this.layers.delete(id); return this; }
     getSource(id: string) { return this.sources.get(id); }
     removeSource(id: string) { this.sources.delete(id); return this; }
-    addSource(id: string, source: unknown) { this.sources.set(id, source); return this; }
+    addSource(id: string, source: unknown) {
+      const mutableSource = id === "gnl1z-facility"
+        ? { ...(source as Record<string, unknown>), setData: vi.fn() }
+        : source;
+      this.sources.set(id, mutableSource);
+      return this;
+    }
     addLayer(layer: { id: string }) { this.layers.add(layer.id); return this; }
+    setLayoutProperty() { return this; }
     queryRenderedFeatures() { return [{ properties: { tag: "X01-E-501" } }]; }
     fitBounds() { return this; }
     getCenter() { return { lng: this.center[0], lat: this.center[1] }; }
@@ -151,6 +158,60 @@ describe("Geo Navigation page", () => {
 
     await user.click(screen.getByRole("button", { name: "Remove" }));
     expect(map.sources.has("local-survey")).toBe(false);
-    expect(map.layers.size).toBe(0);
+    expect(map.layers).toEqual(new Set(["gnl1z-extrusion", "gnl1z-line", "gnl1z-point", "gnl1z-facility-landmarks-3d"]));
+  });
+
+  it("loads the attribute-only facility starter and opens full audit context from asset search", async () => {
+    const user = userEvent.setup();
+    renderPage();
+    const map = mapStubs.instances[0];
+    expect(map.layers.has("gnl1z-extrusion")).toBe(true);
+    expect(map.sources.has("gnl1z-facility")).toBe(true);
+    const source = map.sources.get("gnl1z-facility") as { data: { features: Array<{ geometry: unknown }> }; setData: ReturnType<typeof vi.fn> };
+    expect(source.data.features.length).toBe(108);
+    expect(source.data.features.every((feature) => feature.geometry === null)).toBe(true);
+    expect(screen.getByText(/No invented asset positions/i)).toBeInTheDocument();
+
+    await user.type(screen.getByRole("searchbox", { name: /Search facility assets by tag/i }), "810-I-901");
+    await user.click(screen.getByRole("button", { name: /LNG Storage Tank 810-I-901/i }));
+    expect(screen.getByRole("dialog", { name: /LNG Storage Tank 810-I-901/i })).toBeInTheDocument();
+    expect(screen.getByText(/No asset geometry · digitization pending/i)).toBeInTheDocument();
+    expect(screen.getByText(/Visual-only height placeholder — not an engineering value/i)).toBeInTheDocument();
+    expect(screen.getByText(/DS-00-000-001 Rev 3 verification is pending/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/30-1 Rev 7/).length).toBeGreaterThan(0);
+  });
+
+  it("filters verified-height records separately and waits for geometry before asset presets", async () => {
+    renderPage();
+    const heightFilter = screen.getByRole("combobox", { name: /Filter assets by verified or placeholder height/i });
+    fireEvent.change(heightFilter, { target: { value: "drawing_verified" } });
+    await userEvent.setup().type(screen.getByRole("searchbox", { name: /Search facility assets by tag/i }), "LIGHT-TOWER");
+    expect(screen.getAllByRole("button", { name: /15 m Lattice Light Tower/i })).toHaveLength(4);
+
+    const overview = screen.getByRole("button", { name: /Overview/i });
+    const tanks = screen.getByRole("button", { name: /LNG Tanks/i });
+    expect(overview).toBeEnabled();
+    expect(tanks).toBeDisabled();
+    expect(screen.getByText(/asset presets remain disabled until.*geometries/i)).toBeInTheDocument();
+  });
+
+  it("keeps audit edits and inspection notes in the local session when offline", async () => {
+    const user = userEvent.setup();
+    renderPage();
+    await user.type(screen.getByRole("searchbox", { name: /Search facility assets by tag/i }), "810-I-901");
+    await user.click(screen.getByRole("button", { name: /LNG Storage Tank 810-I-901/i }));
+
+    const status = screen.getByRole("combobox", { name: "Integrity status" });
+    await user.selectOptions(status, "monitor");
+    await user.clear(screen.getByRole("textbox", { name: /Integrity summary \/ notes/i }));
+    await user.type(screen.getByRole("textbox", { name: /Integrity summary \/ notes/i }), "Inspect coating at next outage.");
+    await user.click(screen.getByRole("button", { name: /Keep changes in this session|Save audit changes/i }));
+    await waitFor(() => expect(screen.getByRole("combobox", { name: "Integrity status" })).toHaveValue("monitor"));
+    expect(screen.getAllByText(/Inspect coating at next outage/i).length).toBeGreaterThan(0);
+
+    await user.type(screen.getByRole("textbox", { name: "Add inspection note" }), "Local inspection note for the tank.");
+    await user.click(screen.getByRole("button", { name: /Add append-only note/i }));
+    expect(await screen.findByText("Local inspection note for the tank.")).toBeInTheDocument();
+    expect(screen.getByText(/Offline mode.*browser session only/i)).toBeInTheDocument();
   });
 });
