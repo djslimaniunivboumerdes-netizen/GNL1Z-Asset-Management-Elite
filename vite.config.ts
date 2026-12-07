@@ -116,7 +116,7 @@ export default defineConfig({
         cleanupOutdatedCaches: true,
         clientsClaim: true,
         skipWaiting: true,
-        globPatterns: ["**/*.{js,css,html,ico,woff,woff2,webp}"],
+        globPatterns: ["**/*.{js,mjs,css,html,ico,woff,woff2,webp}"],
         navigateFallback: "/index.html",
         // Auth must never be fulfilled from a cached application shell.
         navigateFallbackDenylist: [/^\/auth\//],

@@ -83,6 +83,11 @@ describe("geographic navigation coordinates", () => {
     const policy = /^ {2}Content-Security-Policy: (.+)$/m.exec(headers)?.[1] ?? "";
     expect(policy).toContain("connect-src 'self'");
     expect(policy).toContain("https://tile.openstreetmap.org");
+    expect(policy).toContain("https://basemaps.cartocdn.com");
+    expect(policy).toContain("https://server.arcgisonline.com");
+    expect(policy).toContain("https://a.tile.opentopomap.org");
+    expect(policy).toContain("https://b.tile.opentopomap.org");
+    expect(policy).toContain("https://c.tile.opentopomap.org");
     expect(policy).toContain("https://s3.amazonaws.com");
     expect(policy).toContain("img-src 'self'");
   });

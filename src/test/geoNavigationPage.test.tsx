@@ -12,6 +12,7 @@ interface MapStub {
   terrain: unknown;
   controls: unknown[];
   layers: Set<string>;
+  layoutVisibility: Record<string, string>;
   sources: Map<string, unknown>;
   removed: boolean;
 }
@@ -26,6 +27,7 @@ vi.mock("maplibre-gl", () => {
     terrain: unknown = null;
     controls: unknown[] = [];
     layers = new Set<string>();
+    layoutVisibility: Record<string, string> = {};
     sources = new Map<string, unknown>();
     removed = false;
     constructor() {
@@ -50,7 +52,10 @@ vi.mock("maplibre-gl", () => {
       return this;
     }
     addLayer(layer: { id: string }) { this.layers.add(layer.id); return this; }
-    setLayoutProperty() { return this; }
+    setLayoutProperty(id: string, property: string, value: string) {
+      if (property === "visibility") this.layoutVisibility[id] = value;
+      return this;
+    }
     queryRenderedFeatures() { return [{ properties: { tag: "X01-E-501" } }]; }
     fitBounds() { return this; }
     getCenter() { return { lng: this.center[0], lat: this.center[1] }; }
@@ -74,7 +79,7 @@ vi.mock("maplibre-gl", () => {
     remove() { this.removed = true; }
   }
   class FakeAttributionControl {}
-  return { Map: FakeMap, Marker: FakeMarker, AttributionControl: FakeAttributionControl };
+  return { Map: FakeMap, Marker: FakeMarker, AttributionControl: FakeAttributionControl, setWorkerUrl: vi.fn() };
 });
 
 import GeoNavigation from "@/pages/GeoNavigation";
@@ -86,9 +91,14 @@ function renderPage(path = "/geo") {
 beforeEach(() => { mapStubs.instances.length = 0; });
 
 describe("Geo Navigation page", () => {
-  it("shows the supplied reference point and clearly denies survey-grade status", () => {
+  it("shows the map-first reference and keeps the survey-accuracy caveat accessible", async () => {
+    const user = userEvent.setup();
     renderPage();
     expect(screen.getByRole("heading", { name: /GNL1Z · Arzew/i })).toBeInTheDocument();
+    expect(screen.getByText(/Map reference · not surveyed/i)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Map layouts and layers/i })).toHaveAttribute("aria-expanded", "false");
+
+    await user.click(screen.getByRole("button", { name: /Map layouts and layers/i }));
     expect(screen.getAllByText("35.807734, -0.266063").length).toBeGreaterThan(0);
     expect(screen.getByText(/not a surveyed boundary, entrance, building or equipment location/i)).toBeInTheDocument();
     expect(screen.getByText(/Six decimal places describe coordinate resolution, not positional accuracy/i)).toBeInTheDocument();
@@ -97,18 +107,33 @@ describe("Geo Navigation page", () => {
   it("rejects invalid coordinate searches", async () => {
     const user = userEvent.setup();
     renderPage();
-    await user.type(screen.getByRole("textbox", { name: /Search latitude and longitude/i }), "91, 0");
-    await user.click(screen.getByRole("button", { name: "Go" }));
-    expect(screen.getByRole("alert")).toHaveTextContent(/Enter decimal degrees/i);
+    await user.type(screen.getByRole("searchbox", { name: /Search places inside GNL1Z/i }), "91, 0");
+    await user.click(screen.getByRole("button", { name: "Search map" }));
+    expect(screen.getByRole("alert")).toHaveTextContent(/Enter valid coordinates/i);
   });
 
-  it("pins a valid searched coordinate without describing it as an asset", async () => {
+  it("pins a valid searched coordinate without matching it to an asset", async () => {
     const user = userEvent.setup();
     renderPage();
-    await user.type(screen.getByRole("textbox", { name: /Search latitude and longitude/i }), "35.800001, -0.250002");
-    await user.click(screen.getByRole("button", { name: "Go" }));
-    expect(screen.getByText("35.800001, -0.250002")).toBeInTheDocument();
-    expect(screen.getByText(/not matched to an asset register/i)).toBeInTheDocument();
+    await user.type(screen.getByRole("searchbox", { name: /Search places inside GNL1Z/i }), "35.800001, -0.250002");
+    await user.click(screen.getByRole("button", { name: "Search map" }));
+    expect(screen.getAllByText("35.800001, -0.250002").length).toBeGreaterThan(0);
+    expect(screen.getByRole("button", { name: /Clear selected pin/i })).toBeInTheDocument();
+  });
+
+  it("offers selectable map layouts in the compact layers panel", async () => {
+    const user = userEvent.setup();
+    renderPage();
+    const map = mapStubs.instances[0];
+    await user.click(screen.getByRole("button", { name: /Map layouts and layers/i }));
+
+    for (const style of ["Street", "Light", "Dark", "Voyager", "Satellite", "Topographic"]) {
+      expect(screen.getByRole("button", { name: style })).toBeInTheDocument();
+    }
+    await user.click(screen.getByRole("button", { name: "Satellite" }));
+    expect(screen.getByRole("button", { name: "Satellite" })).toHaveAttribute("aria-pressed", "true");
+    expect(map.layoutVisibility["basemap-satellite"]).toBe("visible");
+    expect(map.layoutVisibility["basemap-street"]).toBe("none");
   });
 
   it("supports a map-click pin and the regional terrain toggle", () => {
@@ -117,9 +142,10 @@ describe("Geo Navigation page", () => {
     act(() => map.handlers.click({ lngLat: { lat: 35.81, lng: -0.25 } }));
     expect(screen.getByText("35.810000, -0.250000")).toBeInTheDocument();
 
-    const terrainButton = screen.getByRole("button", { name: /Turn 3D terrain on/i });
+    fireEvent.click(screen.getByRole("button", { name: /Map layouts and layers/i }));
+    const terrainButton = screen.getByRole("button", { name: /Regional terrain relief/i });
     fireEvent.click(terrainButton);
-    expect(screen.getByRole("button", { name: /Turn 3D terrain off/i })).toHaveAttribute("aria-pressed", "true");
+    expect(terrainButton).toHaveAttribute("aria-pressed", "true");
     expect(map.terrain).toEqual({ source: "terrain", exaggeration: 1.15 });
   });
 
@@ -132,6 +158,7 @@ describe("Geo Navigation page", () => {
   it("rejects a local GIS file above the size limit without reading it", async () => {
     const user = userEvent.setup();
     renderPage();
+    await user.click(screen.getByRole("button", { name: /Map layouts and layers/i }));
     const file = new File(["{}"], "large.geojson", { type: "application/geo+json" });
     Object.defineProperty(file, "size", { value: MAX_SURVEY_GEOJSON_BYTES + 1 });
     await user.upload(screen.getByLabelText(/Load RFC 7946 GeoJSON/i), file);
@@ -141,6 +168,7 @@ describe("Geo Navigation page", () => {
   it("renders a local GeoJSON layer in-browser and shows its feature properties", async () => {
     const user = userEvent.setup();
     renderPage();
+    await user.click(screen.getByRole("button", { name: /Map layouts and layers/i }));
     const data = JSON.stringify({
       type: "FeatureCollection",
       features: [{ type: "Feature", properties: { tag: "X01-E-501" }, geometry: { type: "Point", coordinates: [-0.25, 35.81] } }],
@@ -148,20 +176,21 @@ describe("Geo Navigation page", () => {
     const file = new File([data], "survey.geojson", { type: "application/geo+json" });
     Object.defineProperty(file, "text", { value: vi.fn().mockResolvedValue(data) });
     await user.upload(screen.getByLabelText(/Load RFC 7946 GeoJSON/i), file);
-    await waitFor(() => expect(screen.getByText(/features · local only/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/survey\.geojson · 1 features/i)).toBeInTheDocument());
 
     const map = mapStubs.instances[0];
     expect(map.sources.has("local-survey")).toBe(true);
     act(() => map.handlers.click({ point: { x: 1, y: 1 }, lngLat: { lat: 35.81, lng: -0.25 } }));
-    expect(screen.getByText("X01-E-501")).toBeInTheDocument();
+    expect(screen.getByText(/tag: X01-E-501/i)).toBeInTheDocument();
     expect(screen.getByText(/not matched to the asset register/i)).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "Remove" }));
+    await user.click(screen.getByRole("button", { name: "Remove overlay" }));
     expect(map.sources.has("local-survey")).toBe(false);
-    expect(map.layers).toEqual(new Set(["gnl1z-extrusion", "gnl1z-line", "gnl1z-point", "gnl1z-facility-landmarks-3d"]));
+    expect(map.layers.has("local-survey-fill")).toBe(false);
+    expect(map.layoutVisibility["basemap-street"]).toBe("visible");
   });
 
-  it("loads the attribute-only facility starter and opens full audit context from asset search", async () => {
+  it("keeps unresolved place results searchable without moving the map", async () => {
     const user = userEvent.setup();
     renderPage();
     const map = mapStubs.instances[0];
@@ -170,10 +199,12 @@ describe("Geo Navigation page", () => {
     const source = map.sources.get("gnl1z-facility") as { data: { features: Array<{ geometry: unknown }> }; setData: ReturnType<typeof vi.fn> };
     expect(source.data.features.length).toBe(108);
     expect(source.data.features.every((feature) => feature.geometry === null)).toBe(true);
-    expect(screen.getByText(/No invented asset positions/i)).toBeInTheDocument();
+    expect(screen.getByText(/108 searchable places · positions not mapped/i)).toBeInTheDocument();
 
-    await user.type(screen.getByRole("searchbox", { name: /Search facility assets by tag/i }), "810-I-901");
+    const originalCenter = [...map.center];
+    await user.type(screen.getByRole("searchbox", { name: /Search places inside GNL1Z/i }), "810-I-901");
     await user.click(screen.getByRole("button", { name: /LNG Storage Tank 810-I-901/i }));
+    expect(map.center).toEqual(originalCenter);
     expect(screen.getByRole("dialog", { name: /LNG Storage Tank 810-I-901/i })).toBeInTheDocument();
     expect(screen.getByText(/No asset geometry · digitization pending/i)).toBeInTheDocument();
     expect(screen.getByText(/Visual-only height placeholder — not an engineering value/i)).toBeInTheDocument();
@@ -181,24 +212,22 @@ describe("Geo Navigation page", () => {
     expect(screen.getAllByText(/30-1 Rev 7/).length).toBeGreaterThan(0);
   });
 
-  it("filters verified-height records separately and waits for geometry before asset presets", async () => {
+  it("filters visible height records without filtering the place search", async () => {
+    const user = userEvent.setup();
     renderPage();
+    await user.click(screen.getByRole("button", { name: /Map layouts and layers/i }));
     const heightFilter = screen.getByRole("combobox", { name: /Filter assets by verified or placeholder height/i });
     fireEvent.change(heightFilter, { target: { value: "drawing_verified" } });
-    await userEvent.setup().type(screen.getByRole("searchbox", { name: /Search facility assets by tag/i }), "LIGHT-TOWER");
+    await user.click(screen.getByRole("button", { name: /Map layouts and layers/i }));
+    await user.type(screen.getByRole("searchbox", { name: /Search places inside GNL1Z/i }), "LIGHT-TOWER");
     expect(screen.getAllByRole("button", { name: /15 m Lattice Light Tower/i })).toHaveLength(4);
-
-    const overview = screen.getByRole("button", { name: /Overview/i });
-    const tanks = screen.getByRole("button", { name: /LNG Tanks/i });
-    expect(overview).toBeEnabled();
-    expect(tanks).toBeDisabled();
-    expect(screen.getByText(/asset presets remain disabled until.*geometries/i)).toBeInTheDocument();
+    expect(screen.getByText(/unmapped records are searchable/i)).toBeInTheDocument();
   });
 
   it("keeps audit edits and inspection notes in the local session when offline", async () => {
     const user = userEvent.setup();
     renderPage();
-    await user.type(screen.getByRole("searchbox", { name: /Search facility assets by tag/i }), "810-I-901");
+    await user.type(screen.getByRole("searchbox", { name: /Search places inside GNL1Z/i }), "810-I-901");
     await user.click(screen.getByRole("button", { name: /LNG Storage Tank 810-I-901/i }));
 
     const status = screen.getByRole("combobox", { name: "Integrity status" });
