@@ -15,10 +15,10 @@ node scripts/audit-documents.mjs    # static document exposure report (read-only
 
 | Metric | Value |
 |---|---|
-| Test files | 47 |
-| Tests | 413 |
+| Test files | 51 |
+| Tests | 422 |
 | Typecheck | clean (`tsc -b`) |
-| Lint | clean (0 errors, 7 pre-existing warnings) |
+| Lint | 0 errors, 7 existing Fast Refresh warnings |
 | Build | PWA with 115 precache entries |
 
 ## What is covered
@@ -51,35 +51,41 @@ node scripts/audit-documents.mjs    # static document exposure report (read-only
 `pidConnections.test.tsx`, `instruments.test.tsx` (card drawings, Locate dialog,
 `?unit=NN`, "has a drawing" filter), `alertWorkflow.test.tsx`,
 `equipmentDetail.test.tsx`, plus page-level coverage of loading, empty and error
-states. `geoNavigationPage.test.tsx` mocks MapLibre to check the reference,
-coordinate search, temporary pin, terrain toggle, shared-view startup, local
-GeoJSON rendering, and the size-limit guard.
+states. `geoNavigationPage.test.tsx` mocks MapLibre to check the full-screen
+route, offline CAD default, 55-feature asset source and 3D layers, tag search,
+measurement boundary checks, and locally stored walkdown pins with export
+controls.
 
 ### Geographic navigation (manual browser procedure)
 
-The map depends on live third-party tiles, so unit tests cover coordinate
-parsing and safe URL handling; browser rendering is not verified in this
-headless stack. With the app running:
+Unit tests cover the offline CAD startup, asset schema/scope, layer setup,
+measurement, local pins, and optional raster templates. Actual browser rendering
+of MapLibre/WebGL is not verified in this headless stack. With the app running:
 
-1. Open `/geo`; confirm the reference point is `35.807734, -0.266063` and the
-   page says it is not survey-verified.
-2. Search `35.807734, -0.266063`; confirm a temporary cyan pin appears and is
-   explicitly not matched to an asset. Try `91, 0` and confirm it is rejected.
-3. Pan/zoom, use the 2D/3D terrain control, and verify the 3D label says
-   regional terrain (not a plant model).
-4. Copy a view link, open it in a new tab, and check center, zoom, and optional
-   pin survive in the URL.
-5. Open the GeoLibre and OpenStreetMap links; check that the coordinates match
-   the selected point and that both open in a separate tab.
-6. Toggle the app language to French. Verify the caveats, controls, and
-   selected-point labels remain readable.
-7. If an approved sample layer is available, load a small RFC 7946 WGS 84
-   GeoJSON file; check its points/polygons and properties, then remove it. Try
-   a file with a legacy `crs` declaration and confirm it is rejected. No file
-   should be uploaded to a server.
+1. Open `/geo` on a phone and desktop. Confirm the map fills the screen without
+   the app sidebar/header or stacked disclaimer cards. Keep the display's
+   approximate-coordinate notice in view.
+2. With the network disconnected, confirm the local CAD grid, 3D asset
+   footprints, point assets, labels, boundary, and MapLibre controls render.
+   Treat all coordinates as approximate, not survey-grade.
+3. Search an asset tag such as `810-I-901`; use Measure and Drop Pin inside the
+   land boundary. Confirm outside measurements/pins are rejected. Save a pin,
+   reload, and check that it remains local to the browser.
+4. Open Punch List and export both CSV and GeoJSON. Confirm the exported rows
+   contain pin name, notes, priority, nearest asset ID, coordinates, and time.
+5. Use Copy Direct Link for a selected asset. If browser clipboard access is
+   denied or the page is on plain HTTP, confirm the selectable-link fallback
+   remains usable.
+6. If online, select Satellite and OSM separately; confirm attribution appears
+   and returning to CAD removes the remote tile source. Do not expect these
+   optional layers to work offline.
+7. Review `MAINT-WAREHOUSE-SOUTH` and confirm its clip is marked in its quality
+   and basis properties. Do not interpret containment validation as survey
+   verification. Confirm the land polygon itself remains unchanged.
 
-The open-source base map and terrain require internet access. No external
-geocoder, browser geolocation, or plant GIS layer is used.
+Only Satellite and OSM require internet access. The default CAD grid and
+facility GeoJSON are local. No geocoder, browser geolocation, or survey-grade
+facility GIS layer is used.
 
 ### Guard tests (regression nets, not feature tests)
 ### Staging (Supabase, `nwcpfsqsdjezkwkhxrqx`)

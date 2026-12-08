@@ -7,7 +7,6 @@ export interface GeoMapView extends GeoCoordinate {
   zoom: number;
   pitch: number;
   bearing: number;
-  terrain3d: boolean;
 }
 
 /** User-supplied reference from the GeoLibre URL; not a surveyed site datum. */
@@ -75,7 +74,6 @@ export function mapViewFromParams(params: URLSearchParams): GeoMapView {
     zoom: zoomValue === null ? DEFAULT_GEO_ZOOM : clamp(zoomValue, MIN_GEO_ZOOM, MAX_GEO_ZOOM),
     pitch: pitchValue === null ? DEFAULT_GEO_PITCH : clamp(pitchValue, MIN_GEO_PITCH, MAX_GEO_PITCH),
     bearing: bearingValue === null ? DEFAULT_GEO_BEARING : normalizeBearing(bearingValue),
-    terrain3d: params.get("terrain") === "1",
   };
 }
 
@@ -105,7 +103,6 @@ export function geoViewQuery(
   params.set("zoom", view.zoom.toFixed(2));
   params.set("pitch", view.pitch.toFixed(1));
   params.set("bearing", view.bearing.toFixed(1));
-  if (view.terrain3d) params.set("terrain", "1");
   if (pin && isValidCoordinate(pin)) {
     params.set("pinLat", formatCoordinate(pin.lat));
     params.set("pinLon", formatCoordinate(pin.lon));

@@ -2,43 +2,46 @@
 
 Route: `/geo` · Navigation label: **Geo Navigation**
 
-## What the page does
+## Current map workspace
 
-- Opens at **35.807734, -0.266063**, zoom **15.21**, copied from the GeoLibre link supplied for this request. This is a user-provided map reference point, not a surveyed plant datum.
-- Shows a map-first MapLibre view with six selectable basemap layouts: street, light, dark, Voyager, satellite imagery, and topographic. Pan/zoom and map-click pinning work directly on the map; mobile panning uses a single finger.
-- The always-visible search checks GNL1Z place names, asset tags, drawing references, and typed coordinates locally; it does not call a geocoder. A place only moves the map when its GeoJSON has valid geometry. Null-geometry records remain searchable and open their details without a fabricated map position.
-- A map click or coordinate search creates a temporary pin labelled as unverified and not associated with an asset. **Copy map link** copies the current center, zoom, optional temporary pin, and 3D setting; the current basemap choice is not encoded in the link.
-- Optionally loads an RFC 7946 WGS 84 GeoJSON `FeatureCollection` from a local file (10 MB / 50,000-feature limit) to render user-supplied geometries. The app requires longitude/latitude coordinate order, rejects legacy CRS declarations and out-of-range coordinates, does not reproject, and additionally rejects duplicate IDs in a facility-asset GeoJSON. The file stays in browser memory for the session, is never uploaded or saved, and can be removed. Clicking a feature shows its local properties without matching it to the asset register.
-- Shows the bundled 108-row candidate facility directory offline and overlays Supabase `facility_assets` rows by stable asset ID when the authenticated client is configured. Audit status/summary and append-only inspection notes use RLS-protected writes; local-file audit edits remain session-only. Height-source filtering and GeoJSON upload/download tools are tucked into the map layers panel rather than shown as default cards.
-- The layers panel also provides optional regional 3D terrain. A separate procedural Three.js layer can render schematic LNG tank, storage flare, and lattice-tower models only when their asset features contain valid WGS 84 geometry. Its footprint scale is illustrative; placeholder heights stay flagged. No model is placed at the map-view center.
+- `/geo` is a clean, full-screen `100dvh` MapLibre workspace with no app sidebar/header or stacked disclaimer cards. MapLibre CSS is bundled locally.
+- The default basemap is a local **CAD Grid · Offline** style. It requires no API key, remote tiles, or geocoder. **Satellite** (Esri World Imagery) and **OSM** are optional online basemaps and are loaded only after selection.
+- The bundled `src/data/gnl1z_facility.geojson` contains 55 features: 44 polygons and 11 points. It has 39 extrusion footprints, 4 pipe-rack footprints, 11 point assets, and the supplied `GL1Z-BOUNDARY` polygon. The map renders 3D extrusions, labels, boundary, navigation/scale controls, asset search, measurement, local walkdown pins, and punch-list CSV/GeoJSON export.
+- Search and direct links use the local asset IDs and feature geometry; sharing falls back to a selectable copy prompt when clipboard permissions are unavailable. Walkdown pins are stored in this browser's local storage and are not uploaded.
+- The scope is **western GL1Z**. GL2Z references are rejected by the package validator. The map constrains navigation and pins/measurements to the supplied land polygon; it does not change that polygon.
+
+## Dataset validation and approved geometry edit
+
+The supplied land boundary is authoritative. `MAINT-WAREHOUSE-SOUTH` originally crossed it, so that feature was clipped to the land boundary as explicitly approved; the boundary itself was left unchanged. The clipped feature is marked with `coordinate_quality: "clipped_to_GL1Z_boundary"` and an explanatory `location_basis` property. A geometry containment audit and the runtime validator both confirm that all 54 non-boundary features—including the clipped warehouse—are contained by the supplied polygon.
+
+Run the standard-library validator with:
+
+```bash
+python3 scripts/validate_facility_geojson.py src/data/gnl1z_facility.geojson
+```
+
+It checks the required asset properties (`asset_id`, `name`, `category`, `train_or_area`, `height_m`, `min_height_m`, `sheet_ref`, `color`, and `render_type`), optional quality fields, unique IDs, valid WGS 84 coordinate ranges, closed polygon rings, render/geometry compatibility, containment within `GL1Z-BOUNDARY`, and exclusion of GL2Z references. `src/lib/facilityGeoJson.ts` applies equivalent checks before the map consumes the package.
+
+This validation confirms schema and geometric containment, **not** survey accuracy, as-built location, engineering dimensions, or legal boundary status. The supplied geometry remains approximate. In particular, clipping an asset to a boundary is a scope correction, not a survey verification. The nine uploaded plot-plan PDFs were not reviewed as part of this integration.
+
+## Marine scope note
+
+The supplied package includes marine-loading assets and an LNG loading pipeway; their current geometries lie inside the supplied land polygon. No separately reviewed marine-extension polygon was provided or established here. The land boundary has not been expanded, and no asset has been relabelled GL2Z. A future extension requires a separately reviewed geometry before it can be represented outside the land boundary.
 
 ## Data sources and privacy
 
 | Layer | Source | Limitation |
 |---|---|---|
-| Basemap layouts | OpenStreetMap, CARTO Light/Dark/Voyager, Esri World Imagery, and OpenTopoMap raster tiles | General orientation; provider availability and terms vary. Not an approved site plan or asset-location record |
-| Optional terrain | AWS Open Data Terrarium elevation tiles | Regional relief only; not survey-grade and not a facility model |
-| Site marker | The user-supplied GeoLibre URL | Marker placement has not been independently checked |
-| Facility asset directory | Bundled candidate GeoJSON; optional `facility_assets` Supabase rows when configured | The current 108-feature starter has null geometry. A local RFC 7946 WGS 84 facility GeoJSON can still be loaded as an offline/session fallback; imported/server geometry is not automatically survey-certified |
-| Audit status and inspection notes | Supabase `facility_assets` / `facility_inspection_notes` when configured | Authenticated writes are RLS/column-grant restricted; otherwise edits remain session-only |
+| Default CAD grid | Generated in the local map component | Orientation aid only; not a survey grid or asset-position evidence |
+| Facility geometry | Supplied `src/data/gnl1z_facility.geojson` package | Approximate; no survey-grade accuracy is claimed. The warehouse feature has an explicitly marked boundary clip |
+| Optional Satellite | Esri World Imagery tile service | Online-only; provider terms/availability apply; viewport is disclosed to the provider |
+| Optional OSM | OpenStreetMap raster tiles | Online-only; attribution and tile-use policy apply; viewport is disclosed to the provider |
+| Walkdown pins | Browser `localStorage` | Local to this browser/device; export explicitly as CSV or GeoJSON to share |
 
-Map tiles are requested from the selected external provider for the visible area, so that provider can infer the viewport. The page does not use a geocoder or browser geolocation. Search queries are matched against the bundled/loaded GNL1Z facility records in the browser. When Supabase is configured, `/geo` reads facility metadata and writes audit fields/inspection notes through the authenticated client; the bundled data and local GeoJSON upload continue to work if Supabase is not configured or is unavailable. Facility GeoJSON, search text, and asset properties are not sent to map-tile providers. Do not treat the basemap as a source of engineering evidence.
-
-The basemaps work best online. External tiles are not bulk-downloaded, cached for offline use, or redistributed. The local facility starter/upload remains available offline, but server-backed edits require Supabase access. Provider attribution is displayed in the map controls.
+The initial CAD style contains no external basemap source. The only external map-tile requests are made if the user selects Satellite or OSM. The page does not use a geocoder or browser geolocation. Search and measurements are handled locally. Facility geometry, search text, and walkdown pins are not sent to tile providers; only the viewport is disclosed when an online basemap is selected.
 
 ## Precision and engineering boundary
 
-Six decimal places describe numeric coordinate resolution, **not positional accuracy**. The reference was copied from a URL; it is not evidence of the plant boundary, an entrance, a structure, or an equipment location. Map zoom and 3D tilt do not improve the underlying survey accuracy. The page must not be used for field navigation, work permits, isolation, lifting, emergency response, or operational decisions.
+Coordinates use WGS 84 longitude/latitude and are suitable for visual layout only. Decimal precision is coordinate resolution, **not positional accuracy**. Optional `coordinate_quality`, `location_basis`, and `tag_status` properties describe the supplied evidence where provided; absence of those properties must not be interpreted as verification. The map's disclaimer says coordinates are approximate and not survey-grade, and a selected feature can expose its quality/basis/status properties.
 
-There is no engineer-approved 3D GNL1Z model in the project data. No equipment markers, plant boundary polygons, road routes, pipeline traces, or unit locations are fabricated from the P&IDs, equipment register, photographs, or raster pixels.
-
-## What is needed for survey-grade plant navigation
-
-The page accepts a local GeoJSON layer for visualisation, but does not validate a survey certificate, resolve coordinate transformations, or certify feature accuracy. A production GIS release should carry, at minimum:
-
-1. An approved coordinate reference system and datum (including transformation provenance if the source is not WGS 84).
-2. Surveyed control points and an approved plant boundary / as-built base plan.
-3. Asset locations tied to stable equipment tags, with measured accuracy, source record, survey date, revision, and responsible verifier.
-4. A controlled data classification, access policy, and an offline/online tile plan approved for the site.
-
-Until those inputs exist and are reviewed, the built-in view shows only the user-provided reference point and temporary pins. A locally loaded GeoJSON overlay is display-only and must not be treated as engineer-verified or survey-certified.
+Do not use this map for field navigation, work permits, isolation, lifting, emergency response, operations, or engineering design. Map zoom, online imagery, and 3D tilt do not improve geometry accuracy or provenance.

@@ -177,11 +177,18 @@ export function FacilityAssetDrawer({
         : L("Offline mode · audit edits stay in this browser session.", "Mode hors ligne · les modifications d'audit restent dans cette session du navigateur.");
 
   const unlocated = !asset?.geometry;
+  const estimatedGeometry = Boolean(
+    asset?.geometry
+    && properties?.render_type !== "boundary"
+    && !/survey(?:ed)?|verified/i.test(properties?.coordinate_quality ?? ""),
+  );
   const statusLabel = pin
     ? L("User pin · not an equipment location", "Point utilisateur · pas une position d'équipement")
-    : unlocated
-      ? L("Location not digitized", "Localisation non numérisée")
-      : L("Geometry loaded", "Géométrie chargée");
+    : estimatedGeometry
+      ? L("Approximate location · not survey-verified", "Position approximative · non vérifiée par levé")
+      : unlocated
+        ? L("Location not digitized", "Localisation non numérisée")
+        : L("Geometry loaded", "Géométrie chargée");
 
   return (
     <Sheet open={Boolean(asset || equipment || pin)} onOpenChange={(open) => { if (!open) onClose(); }}>
@@ -202,8 +209,8 @@ export function FacilityAssetDrawer({
         </SheetHeader>
 
         <div className="mt-4 flex flex-wrap items-center gap-2">
-          <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-medium ${pin ? "border-cyan-500/30 bg-cyan-500/10 text-cyan-800 dark:text-cyan-200" : unlocated ? "border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-200" : "border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200"}`}>
-            {pin ? <MapPin className="h-3 w-3" /> : unlocated ? <XCircle className="h-3 w-3" /> : <CheckCircle2 className="h-3 w-3" />}
+          <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-medium ${pin ? "border-cyan-500/30 bg-cyan-500/10 text-cyan-800 dark:text-cyan-200" : estimatedGeometry || unlocated ? "border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-200" : "border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200"}`}>
+            {pin ? <MapPin className="h-3 w-3" /> : estimatedGeometry ? <AlertTriangle className="h-3 w-3" /> : unlocated ? <XCircle className="h-3 w-3" /> : <CheckCircle2 className="h-3 w-3" />}
             {statusLabel}
           </span>
           {equipment && !asset && <span className="rounded-full border border-border px-2.5 py-1 text-[10px] text-muted-foreground">{L("Register record only", "Registre uniquement")}</span>}
@@ -242,9 +249,14 @@ export function FacilityAssetDrawer({
           </div>
         )}
 
+        {estimatedGeometry && !pin && (
+          <p className="mt-3 rounded-lg border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-[10px] leading-relaxed text-muted-foreground">
+            {L("The supplied footprint is approximate. Check its coordinate-quality and location-basis properties; containment within the land boundary does not make it survey-verified.", "L'emprise fournie est approximative. Vérifiez les propriétés de qualité et de base de localisation ; son inclusion dans le périmètre terrestre ne la rend pas vérifiée par levé.")}
+          </p>
+        )}
         {unlocated && !pin && (
           <p className="mt-3 rounded-lg border border-amber-500/25 bg-amber-500/5 px-3 py-2 text-[10px] leading-relaxed text-muted-foreground">
-            {L("This record has no verified map geometry. It stays searchable, but selecting it does not move or mark the map.", "Cet enregistrement n'a pas de géométrie cartographique vérifiée. Il reste consultable, mais sa sélection ne déplace ni ne marque la carte.")}
+            {L("This record has no map geometry. It stays searchable but cannot be focused on the map.", "Cet enregistrement n'a pas de géométrie cartographique. Il reste consultable mais ne peut pas être ciblé sur la carte.")}
           </p>
         )}
 
@@ -328,15 +340,21 @@ export function FacilityAssetDrawer({
                 <p className="flex items-center gap-2 text-xs font-semibold">
                   {geometryType ? <MapPin className="h-4 w-4 text-cyan-700 dark:text-cyan-300" /> : <XCircle className="h-4 w-4 text-amber-700 dark:text-amber-300" />}
                   {geometryType
-                    ? `${L("Geometry present", "Géométrie présente")} · ${geometryType}`
-                    : L("No asset geometry · digitization pending", "Aucune géométrie d'actif · numérisation en attente")}
+                    ? estimatedGeometry
+                      ? `${L("Approximate geometry · not field-surveyed", "Géométrie approximative · non levée")} · ${geometryType}`
+                      : `${L("Geometry present", "Géométrie présente")} · ${geometryType}`
+                    : L("No asset geometry", "Aucune géométrie d'actif")}
                 </p>
                 <p className="mt-1 text-[10px] leading-relaxed text-muted-foreground">
                   {geometryType
-                    ? properties.geometry_source === "cad_affine_derived"
-                      ? L("CAD-affine-derived geometry is not field-surveyed. Review control residuals and source drawings.", "La géométrie issue d'une transformation affine CAO n'est pas levée sur le terrain. Vérifiez les résidus de contrôle et les plans sources.")
-                      : L("Geometry is not independently survey-verified unless the location status and source say so.", "La géométrie n'est pas vérifiée par levé indépendant, sauf indication explicite de la source et du statut.")
-                    : L("No equipment coordinate or footprint has been inferred from the map reference point.", "Aucune coordonnée ni emprise d'équipement n'a été déduite du point de référence cartographique.")}
+                    ? estimatedGeometry
+                      ? (properties.location_basis
+                        ? `${L("Location basis", "Base de localisation")}: ${properties.location_basis}`
+                        : L("This supplied geometry is approximate and is not independently survey-verified.", "Cette géométrie fournie est approximative et n'est pas vérifiée par un levé indépendant."))
+                      : properties.geometry_source === "cad_affine_derived"
+                        ? L("CAD-affine-derived geometry is not field-surveyed. Review control residuals and source drawings.", "La géométrie issue d'une transformation affine CAO n'est pas levée sur le terrain. Vérifiez les résidus de contrôle et les plans sources.")
+                        : L("Geometry is not independently survey-verified unless the location status and source say so.", "La géométrie n'est pas vérifiée par levé indépendant, sauf indication explicite de la source et du statut.")
+                    : L("No equipment coordinate or footprint is available for this record.", "Aucune coordonnée ni emprise d'équipement n'est disponible pour cet enregistrement.")}
                 </p>
               </div>
 

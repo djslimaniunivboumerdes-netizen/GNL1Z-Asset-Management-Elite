@@ -52,13 +52,12 @@ describe("geographic navigation coordinates", () => {
       zoom: DEFAULT_GEO_ZOOM,
       pitch: DEFAULT_GEO_PITCH,
       bearing: DEFAULT_GEO_BEARING,
-      terrain3d: false,
     });
   });
 
   it("reads a shared view and clamps unsafe zoom values", () => {
     const view = mapViewFromParams(new URLSearchParams("lat=35.8&lon=-0.2&zoom=99&pitch=88&bearing=361&terrain=1"));
-    expect(view).toEqual({ lat: 35.8, lon: -0.2, zoom: MAX_GEO_ZOOM, pitch: MAX_GEO_PITCH, bearing: 1, terrain3d: true });
+    expect(view).toEqual({ lat: 35.8, lon: -0.2, zoom: MAX_GEO_ZOOM, pitch: MAX_GEO_PITCH, bearing: 1 });
     expect(mapViewFromParams(new URLSearchParams("lat=91&lon=0&zoom=1")).zoom).toBe(MIN_GEO_ZOOM);
     expect(mapViewFromParams(new URLSearchParams("lat=91&lon=0")).lat).toBe(GNL1Z_REFERENCE_POINT.lat);
     expect(mapViewFromParams(new URLSearchParams("pitch=-4&bearing=-181")).pitch).toBe(MIN_GEO_PITCH);
@@ -73,8 +72,8 @@ describe("geographic navigation coordinates", () => {
 
   it("keeps map sharing explicit and formats readable coordinates", () => {
     expect(formatCoordinatePair(GNL1Z_REFERENCE_POINT)).toBe("35.807734, -0.266063");
-    expect(geoViewQuery({ lat: 35.807734, lon: -0.266063, zoom: 15.21, pitch: 54, bearing: -16, terrain3d: true }, { lat: 35.8, lon: -0.2 }, "810-I-901", "X01-E-501"))
-      .toBe("lat=35.807734&lon=-0.266063&zoom=15.21&pitch=54.0&bearing=-16.0&terrain=1&pinLat=35.800000&pinLon=-0.200000&asset=810-I-901&tag=X01-E-501");
+    expect(geoViewQuery({ lat: 35.807734, lon: -0.266063, zoom: 15.21, pitch: 54, bearing: -16 }, { lat: 35.8, lon: -0.2 }, "810-I-901", "X01-E-501"))
+      .toBe("lat=35.807734&lon=-0.266063&zoom=15.21&pitch=54.0&bearing=-16.0&pinLat=35.800000&pinLon=-0.200000&asset=810-I-901&tag=X01-E-501");
   });
 
   it("builds external reference links from validated coordinates", () => {
@@ -86,17 +85,23 @@ describe("geographic navigation coordinates", () => {
     expect(openStreetMapUrl(GNL1Z_REFERENCE_POINT, 15.21)).toContain("https://www.openstreetmap.org/?mlat=35.807734&mlon=-0.266063#map=15.21/35.807734/-0.266063");
   });
 
-  it("allows the narrowly scoped basemap and elevation tile hosts in CSP", () => {
+  it("allows only the optional satellite and street raster hosts, with no other tile providers", () => {
     const headers = readFileSync("public/_headers", "utf8");
     const policy = /^ {2}Content-Security-Policy: (.+)$/m.exec(headers)?.[1] ?? "";
+    const page = readFileSync("src/components/geo/Gnl1zMap.tsx", "utf8");
     expect(policy).toContain("connect-src 'self'");
     expect(policy).toContain("https://tile.openstreetmap.org");
-    expect(policy).toContain("https://basemaps.cartocdn.com");
     expect(policy).toContain("https://server.arcgisonline.com");
-    expect(policy).toContain("https://a.tile.opentopomap.org");
-    expect(policy).toContain("https://b.tile.opentopomap.org");
-    expect(policy).toContain("https://c.tile.opentopomap.org");
-    expect(policy).toContain("https://s3.amazonaws.com");
+    expect(policy).not.toContain("s3.amazonaws.com");
+    expect(policy).not.toContain("cartocdn.com");
+    expect(policy).not.toContain("opentopomap.org");
+    expect(page).not.toContain("cartocdn.com");
+    expect(page).not.toContain("opentopomap.org");
+    expect(page).not.toContain("s3.amazonaws.com");
+    expect(page).toContain("https://tile.openstreetmap.org/{z}/{x}/{y}.png");
+    expect(page).toContain("World_Imagery/MapServer/tile/{z}/{y}/{x}");
+    expect(page.match(/maxzoom: 19/g)).toHaveLength(2);
+    expect(page).toContain('import "maplibre-gl/dist/maplibre-gl.css"');
     expect(policy).toContain("img-src 'self'");
   });
 });
