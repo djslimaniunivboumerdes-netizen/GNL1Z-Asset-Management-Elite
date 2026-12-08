@@ -14,6 +14,10 @@
 # environment so `supabase db push` can never target production by accident.
 project_id = ""
 
+[db.seed]
+enabled = true
+sql_paths = ["./seed/facility_assets.sql"]
+
 [functions.detect-dcs-instruments]
 # JWT verification is ON. The function reads plant documents and writes to the
 # instrument register; it must never be callable with the public anon key.

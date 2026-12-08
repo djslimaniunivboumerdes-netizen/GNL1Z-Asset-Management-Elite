@@ -1,0 +1,2248 @@
+{
+  "type": "FeatureCollection",
+  "name": "Sonatrach_GL1Z_Western_Plant_3D_GIS_RFC7946",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "GL1Z-BOUNDARY",
+        "name": "Sonatrach GL1Z (GNL1Z) Plant Perimeter",
+        "category": "Boundary",
+        "train_or_area": "Western GL1Z Site Perimeter (approx. 72 ha; overlay-aligned)",
+        "height_m": 0.0,
+        "min_height_m": 0.0,
+        "sheet_ref": "30-1 / supplied orange territory overlay",
+        "color": "#f97316",
+        "render_type": "boundary"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.27985,
+              35.80855
+            ],
+            [
+              -0.27985,
+              35.8169
+            ],
+            [
+              -0.27755,
+              35.81948
+            ],
+            [
+              -0.27685,
+              35.8192
+            ],
+            [
+              -0.27615,
+              35.81872
+            ],
+            [
+              -0.27455,
+              35.81872
+            ],
+            [
+              -0.27355,
+              35.81905
+            ],
+            [
+              -0.27255,
+              35.81775
+            ],
+            [
+              -0.27255,
+              35.81105
+            ],
+            [
+              -0.2728,
+              35.80885
+            ],
+            [
+              -0.27925,
+              35.80845
+            ],
+            [
+              -0.27985,
+              35.80855
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "810-I-901",
+        "name": "LNG Storage Tank 901 (100,000 m³ Cryogenic Double-Wall)",
+        "category": "LNG Storage",
+        "train_or_area": "Area 810 — LNG Tank Farm",
+        "height_m": 36.5,
+        "min_height_m": 1.2,
+        "sheet_ref": "30-1 / 30-810",
+        "color": "#06b6d4",
+        "render_type": "extrusion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.27722,
+              35.81475
+            ],
+            [
+              -0.277245,
+              35.814875
+            ],
+            [
+              -0.277315,
+              35.81498
+            ],
+            [
+              -0.27742,
+              35.81505
+            ],
+            [
+              -0.277545,
+              35.815075
+            ],
+            [
+              -0.27767,
+              35.81505
+            ],
+            [
+              -0.277775,
+              35.81498
+            ],
+            [
+              -0.277845,
+              35.814875
+            ],
+            [
+              -0.27787,
+              35.81475
+            ],
+            [
+              -0.277845,
+              35.814625
+            ],
+            [
+              -0.277775,
+              35.81452
+            ],
+            [
+              -0.27767,
+              35.81445
+            ],
+            [
+              -0.277545,
+              35.814425
+            ],
+            [
+              -0.27742,
+              35.81445
+            ],
+            [
+              -0.277315,
+              35.81452
+            ],
+            [
+              -0.277245,
+              35.814625
+            ],
+            [
+              -0.27722,
+              35.81475
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "810-BUND-901",
+        "name": "Containment Bund Wall — Tank 810-I-901",
+        "category": "Containment",
+        "train_or_area": "Area 810 — LNG Tank Farm",
+        "height_m": 6.5,
+        "min_height_m": 0.0,
+        "sheet_ref": "30-1",
+        "color": "#0e7490",
+        "render_type": "extrusion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.27805,
+              35.81425
+            ],
+            [
+              -0.27704,
+              35.81425
+            ],
+            [
+              -0.27704,
+              35.81525
+            ],
+            [
+              -0.27805,
+              35.81525
+            ],
+            [
+              -0.27805,
+              35.81425
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "810-I-902",
+        "name": "LNG Storage Tank 902 (100,000 m³ Cryogenic Double-Wall)",
+        "category": "LNG Storage",
+        "train_or_area": "Area 810 — LNG Tank Farm",
+        "height_m": 36.5,
+        "min_height_m": 1.2,
+        "sheet_ref": "30-1 / 30-810",
+        "color": "#06b6d4",
+        "render_type": "extrusion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.27572,
+              35.81475
+            ],
+            [
+              -0.275745,
+              35.814875
+            ],
+            [
+              -0.275815,
+              35.81498
+            ],
+            [
+              -0.27592,
+              35.81505
+            ],
+            [
+              -0.276045,
+              35.815075
+            ],
+            [
+              -0.27617,
+              35.81505
+            ],
+            [
+              -0.276275,
+              35.81498
+            ],
+            [
+              -0.276345,
+              35.814875
+            ],
+            [
+              -0.27637,
+              35.81475
+            ],
+            [
+              -0.276345,
+              35.814625
+            ],
+            [
+              -0.276275,
+              35.81452
+            ],
+            [
+              -0.27617,
+              35.81445
+            ],
+            [
+              -0.276045,
+              35.814425
+            ],
+            [
+              -0.27592,
+              35.81445
+            ],
+            [
+              -0.275815,
+              35.81452
+            ],
+            [
+              -0.275745,
+              35.814625
+            ],
+            [
+              -0.27572,
+              35.81475
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "810-BUND-902",
+        "name": "Containment Bund Wall — Tank 810-I-902",
+        "category": "Containment",
+        "train_or_area": "Area 810 — LNG Tank Farm",
+        "height_m": 6.5,
+        "min_height_m": 0.0,
+        "sheet_ref": "30-1",
+        "color": "#0e7490",
+        "render_type": "extrusion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.27655,
+              35.81425
+            ],
+            [
+              -0.27554,
+              35.81425
+            ],
+            [
+              -0.27554,
+              35.81525
+            ],
+            [
+              -0.27655,
+              35.81525
+            ],
+            [
+              -0.27655,
+              35.81425
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "810-I-903",
+        "name": "LNG Storage Tank 903 (100,000 m³ Cryogenic Double-Wall)",
+        "category": "LNG Storage",
+        "train_or_area": "Area 810 — LNG Tank Farm",
+        "height_m": 36.5,
+        "min_height_m": 1.2,
+        "sheet_ref": "30-1 / 30-810",
+        "color": "#06b6d4",
+        "render_type": "extrusion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.27422,
+              35.81475
+            ],
+            [
+              -0.274245,
+              35.814875
+            ],
+            [
+              -0.274315,
+              35.81498
+            ],
+            [
+              -0.27442,
+              35.81505
+            ],
+            [
+              -0.274545,
+              35.815075
+            ],
+            [
+              -0.27467,
+              35.81505
+            ],
+            [
+              -0.274775,
+              35.81498
+            ],
+            [
+              -0.274845,
+              35.814875
+            ],
+            [
+              -0.27487,
+              35.81475
+            ],
+            [
+              -0.274845,
+              35.814625
+            ],
+            [
+              -0.274775,
+              35.81452
+            ],
+            [
+              -0.27467,
+              35.81445
+            ],
+            [
+              -0.274545,
+              35.814425
+            ],
+            [
+              -0.27442,
+              35.81445
+            ],
+            [
+              -0.274315,
+              35.81452
+            ],
+            [
+              -0.274245,
+              35.814625
+            ],
+            [
+              -0.27422,
+              35.81475
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "810-BUND-903",
+        "name": "Containment Bund Wall — Tank 810-I-903",
+        "category": "Containment",
+        "train_or_area": "Area 810 — LNG Tank Farm",
+        "height_m": 6.5,
+        "min_height_m": 0.0,
+        "sheet_ref": "30-1",
+        "color": "#0e7490",
+        "render_type": "extrusion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.27505,
+              35.81425
+            ],
+            [
+              -0.27404,
+              35.81425
+            ],
+            [
+              -0.27404,
+              35.81525
+            ],
+            [
+              -0.27505,
+              35.81525
+            ],
+            [
+              -0.27505,
+              35.81425
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "820-PUMP-PIT",
+        "name": "LNG Loading & Cooldown Pump Pit (820-J-901..910)",
+        "category": "Cryogenic Pumping",
+        "train_or_area": "Area 820 — LNG Pump Pit",
+        "height_m": 8.5,
+        "min_height_m": 0.0,
+        "sheet_ref": "30-820-1",
+        "color": "#0284c7",
+        "render_type": "extrusion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.27645,
+              35.81355
+            ],
+            [
+              -0.27545,
+              35.81355
+            ],
+            [
+              -0.27545,
+              35.81382
+            ],
+            [
+              -0.27645,
+              35.81382
+            ],
+            [
+              -0.27645,
+              35.81355
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "822-E-901",
+        "name": "Derime Heater & KO Pot V81022",
+        "category": "Cryogenic Pumping",
+        "train_or_area": "Area 820 — LNG Pump Pit",
+        "height_m": 9.5,
+        "min_height_m": 0.0,
+        "sheet_ref": "30-820-1",
+        "color": "#38bdf8",
+        "render_type": "extrusion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.27515,
+              35.81362
+            ],
+            [
+              -0.27485,
+              35.81362
+            ],
+            [
+              -0.27485,
+              35.8138
+            ],
+            [
+              -0.27515,
+              35.8138
+            ],
+            [
+              -0.27515,
+              35.81362
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "782-G-07.07",
+        "name": "Gasoline Storage Tank & API Oil/Water Separator",
+        "category": "Hydrocarbon Storage & API",
+        "train_or_area": "Area 820 / 072 — API & Gasoline",
+        "height_m": 12.0,
+        "min_height_m": 0.0,
+        "sheet_ref": "30-820-1",
+        "color": "#d97706",
+        "render_type": "extrusion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.27695,
+              35.81312
+            ],
+            [
+              -0.27605,
+              35.81312
+            ],
+            [
+              -0.27605,
+              35.81345
+            ],
+            [
+              -0.27695,
+              35.81345
+            ],
+            [
+              -0.27695,
+              35.81312
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "30-810-2-DOCK",
+        "name": "GL1Z Western Marine LNG Loading Jetty & Berth",
+        "category": "Marine Loading",
+        "train_or_area": "Area 810 — Loading Dock",
+        "height_m": 6.5,
+        "min_height_m": 0.0,
+        "sheet_ref": "30-810-2",
+        "color": "#2563eb",
+        "render_type": "extrusion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.27585,
+              35.81785
+            ],
+            [
+              -0.27485,
+              35.81845
+            ],
+            [
+              -0.27445,
+              35.81785
+            ],
+            [
+              -0.27545,
+              35.81725
+            ],
+            [
+              -0.27585,
+              35.81785
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "830-F-901..906",
+        "name": "LNG Marine Loading Arms Bank (6x Chiksan Arms + Bunker/N2)",
+        "category": "Marine Loading",
+        "train_or_area": "Area 810 — Loading Dock",
+        "height_m": 18.5,
+        "min_height_m": 6.5,
+        "sheet_ref": "30-810-2",
+        "color": "#60a5fa",
+        "render_type": "extrusion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.27538,
+              35.81772
+            ],
+            [
+              -0.27495,
+              35.81798
+            ],
+            [
+              -0.27485,
+              35.81784
+            ],
+            [
+              -0.27528,
+              35.81758
+            ],
+            [
+              -0.27538,
+              35.81772
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "810-TOWER-CCTV",
+        "name": "15m High Lattice Floodlight & CCTV Control Tower",
+        "category": "Marine Loading",
+        "train_or_area": "Area 810 — Loading Dock",
+        "height_m": 21.5,
+        "min_height_m": 6.5,
+        "sheet_ref": "30-810-2",
+        "color": "#93c5fd",
+        "render_type": "extrusion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.27575,
+              35.81775
+            ],
+            [
+              -0.27563,
+              35.81782
+            ],
+            [
+              -0.27556,
+              35.81772
+            ],
+            [
+              -0.27568,
+              35.81765
+            ],
+            [
+              -0.27575,
+              35.81775
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "30-040-1-SWPS",
+        "name": "Seawater Pumping Station & Coarse Screen Intake (041-J-601..606)",
+        "category": "Utilities — Seawater",
+        "train_or_area": "Area 040 — Seawater Intake",
+        "height_m": 11.0,
+        "min_height_m": 0.0,
+        "sheet_ref": "30-040-1",
+        "color": "#0d9488",
+        "render_type": "extrusion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.27445,
+              35.8133
+            ],
+            [
+              -0.27355,
+              35.8133
+            ],
+            [
+              -0.27355,
+              35.81405
+            ],
+            [
+              -0.27445,
+              35.81405
+            ],
+            [
+              -0.27445,
+              35.8133
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "041-J-601",
+        "name": "Seawater Circulation Pump 041-J-601 & Booster Header",
+        "category": "Sub-Unit Equipment",
+        "train_or_area": "Area 040 — Seawater Intake",
+        "height_m": 12.5,
+        "min_height_m": 0.0,
+        "sheet_ref": "30-040-1",
+        "color": "#2dd4bf",
+        "render_type": "point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.27405,
+          35.81368
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "070-D-204",
+        "name": "Elevated LNG Storage & Cold Flare Stack (070-D-204)",
+        "category": "Safety & Flare Systems",
+        "train_or_area": "West Flare Corridor",
+        "height_m": 68.0,
+        "min_height_m": 0.0,
+        "sheet_ref": "30-1",
+        "color": "#ef4444",
+        "render_type": "extrusion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.27885,
+              35.81365
+            ],
+            [
+              -0.27868,
+              35.81365
+            ],
+            [
+              -0.27868,
+              35.81382
+            ],
+            [
+              -0.27885,
+              35.81382
+            ],
+            [
+              -0.27885,
+              35.81365
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "070-D-201-HOT",
+        "name": "Process Hot Flare Stack & KO Drum",
+        "category": "Safety & Flare Systems",
+        "train_or_area": "West Flare Corridor",
+        "height_m": 62.0,
+        "min_height_m": 0.0,
+        "sheet_ref": "30-1",
+        "color": "#dc2626",
+        "render_type": "extrusion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.27885,
+              35.81145
+            ],
+            [
+              -0.27868,
+              35.81145
+            ],
+            [
+              -0.27868,
+              35.81162
+            ],
+            [
+              -0.27885,
+              35.81162
+            ],
+            [
+              -0.27885,
+              35.81145
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "TR600-MEA-SEC1",
+        "name": "Train 600 — Sec.1/2 MEA CO2 Removal & Molecular Sieve Driers",
+        "category": "Liquefaction Process",
+        "train_or_area": "Train 600 (West)",
+        "height_m": 28.0,
+        "min_height_m": 0.0,
+        "sheet_ref": "85-X00-1",
+        "color": "#10b981",
+        "render_type": "extrusion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.27755,
+              35.8122
+            ],
+            [
+              -0.2772,
+              35.8122
+            ],
+            [
+              -0.2772,
+              35.81275
+            ],
+            [
+              -0.27755,
+              35.81275
+            ],
+            [
+              -0.27755,
+              35.8122
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "TR600-MCR-SEC4",
+        "name": "Train 600 — Sec.3/4/5 Propane Chillers & MCR Compression",
+        "category": "Liquefaction Process",
+        "train_or_area": "Train 600 (West)",
+        "height_m": 22.0,
+        "min_height_m": 0.0,
+        "sheet_ref": "85-X00-1",
+        "color": "#059669",
+        "render_type": "extrusion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.27755,
+              35.81165
+            ],
+            [
+              -0.2772,
+              35.81165
+            ],
+            [
+              -0.2772,
+              35.81216
+            ],
+            [
+              -0.27755,
+              35.81216
+            ],
+            [
+              -0.27755,
+              35.81165
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "TR600-MCHE-SEC6",
+        "name": "Train 600 — Sec.6..10 Main Cryogenic Heat Exchanger & Fractionation",
+        "category": "Cryogenic Exchanger",
+        "train_or_area": "Train 600 (West)",
+        "height_m": 38.0,
+        "min_height_m": 0.0,
+        "sheet_ref": "85-X00-1",
+        "color": "#34d399",
+        "render_type": "extrusion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.27755,
+              35.8112
+            ],
+            [
+              -0.2772,
+              35.8112
+            ],
+            [
+              -0.2772,
+              35.81161
+            ],
+            [
+              -0.27755,
+              35.81161
+            ],
+            [
+              -0.27755,
+              35.8112
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "TR500-MEA-SEC1",
+        "name": "Train 500 — Sec.1/2 MEA CO2 Removal & Molecular Sieve Driers",
+        "category": "Liquefaction Process",
+        "train_or_area": "Train 500",
+        "height_m": 28.0,
+        "min_height_m": 0.0,
+        "sheet_ref": "85-X00-1",
+        "color": "#10b981",
+        "render_type": "extrusion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.277,
+              35.8122
+            ],
+            [
+              -0.27665,
+              35.8122
+            ],
+            [
+              -0.27665,
+              35.81275
+            ],
+            [
+              -0.277,
+              35.81275
+            ],
+            [
+              -0.277,
+              35.8122
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "TR500-MCR-SEC4",
+        "name": "Train 500 — Sec.3/4/5 Propane Chillers & MCR Compression",
+        "category": "Liquefaction Process",
+        "train_or_area": "Train 500",
+        "height_m": 22.0,
+        "min_height_m": 0.0,
+        "sheet_ref": "85-X00-1",
+        "color": "#059669",
+        "render_type": "extrusion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.277,
+              35.81165
+            ],
+            [
+              -0.27665,
+              35.81165
+            ],
+            [
+              -0.27665,
+              35.81216
+            ],
+            [
+              -0.277,
+              35.81216
+            ],
+            [
+              -0.277,
+              35.81165
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "TR500-MCHE-SEC6",
+        "name": "Train 500 — Sec.6..10 Main Cryogenic Heat Exchanger & Fractionation",
+        "category": "Cryogenic Exchanger",
+        "train_or_area": "Train 500",
+        "height_m": 38.0,
+        "min_height_m": 0.0,
+        "sheet_ref": "85-X00-1",
+        "color": "#34d399",
+        "render_type": "extrusion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.277,
+              35.8112
+            ],
+            [
+              -0.27665,
+              35.8112
+            ],
+            [
+              -0.27665,
+              35.81161
+            ],
+            [
+              -0.277,
+              35.81161
+            ],
+            [
+              -0.277,
+              35.8112
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "TR400-MEA-SEC1",
+        "name": "Train 400 — Sec.1/2 MEA CO2 Removal & Molecular Sieve Driers",
+        "category": "Liquefaction Process",
+        "train_or_area": "Train 400",
+        "height_m": 28.0,
+        "min_height_m": 0.0,
+        "sheet_ref": "85-X00-1",
+        "color": "#10b981",
+        "render_type": "extrusion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.27645,
+              35.8122
+            ],
+            [
+              -0.2761,
+              35.8122
+            ],
+            [
+              -0.2761,
+              35.81275
+            ],
+            [
+              -0.27645,
+              35.81275
+            ],
+            [
+              -0.27645,
+              35.8122
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "TR400-MCR-SEC4",
+        "name": "Train 400 — Sec.3/4/5 Propane Chillers & MCR Compression",
+        "category": "Liquefaction Process",
+        "train_or_area": "Train 400",
+        "height_m": 22.0,
+        "min_height_m": 0.0,
+        "sheet_ref": "85-X00-1",
+        "color": "#059669",
+        "render_type": "extrusion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.27645,
+              35.81165
+            ],
+            [
+              -0.2761,
+              35.81165
+            ],
+            [
+              -0.2761,
+              35.81216
+            ],
+            [
+              -0.27645,
+              35.81216
+            ],
+            [
+              -0.27645,
+              35.81165
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "TR400-MCHE-SEC6",
+        "name": "Train 400 — Sec.6..10 Main Cryogenic Heat Exchanger & Fractionation",
+        "category": "Cryogenic Exchanger",
+        "train_or_area": "Train 400",
+        "height_m": 38.0,
+        "min_height_m": 0.0,
+        "sheet_ref": "85-X00-1",
+        "color": "#34d399",
+        "render_type": "extrusion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.27645,
+              35.8112
+            ],
+            [
+              -0.2761,
+              35.8112
+            ],
+            [
+              -0.2761,
+              35.81161
+            ],
+            [
+              -0.27645,
+              35.81161
+            ],
+            [
+              -0.27645,
+              35.8112
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "TR300-MEA-SEC1",
+        "name": "Train 300 — Sec.1/2 MEA CO2 Removal & Molecular Sieve Driers",
+        "category": "Liquefaction Process",
+        "train_or_area": "Train 300",
+        "height_m": 28.0,
+        "min_height_m": 0.0,
+        "sheet_ref": "85-X00-1",
+        "color": "#10b981",
+        "render_type": "extrusion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.2759,
+              35.8122
+            ],
+            [
+              -0.27555,
+              35.8122
+            ],
+            [
+              -0.27555,
+              35.81275
+            ],
+            [
+              -0.2759,
+              35.81275
+            ],
+            [
+              -0.2759,
+              35.8122
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "TR300-MCR-SEC4",
+        "name": "Train 300 — Sec.3/4/5 Propane Chillers & MCR Compression",
+        "category": "Liquefaction Process",
+        "train_or_area": "Train 300",
+        "height_m": 22.0,
+        "min_height_m": 0.0,
+        "sheet_ref": "85-X00-1",
+        "color": "#059669",
+        "render_type": "extrusion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.2759,
+              35.81165
+            ],
+            [
+              -0.27555,
+              35.81165
+            ],
+            [
+              -0.27555,
+              35.81216
+            ],
+            [
+              -0.2759,
+              35.81216
+            ],
+            [
+              -0.2759,
+              35.81165
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "TR300-MCHE-SEC6",
+        "name": "Train 300 — Sec.6..10 Main Cryogenic Heat Exchanger & Fractionation",
+        "category": "Cryogenic Exchanger",
+        "train_or_area": "Train 300",
+        "height_m": 38.0,
+        "min_height_m": 0.0,
+        "sheet_ref": "85-X00-1",
+        "color": "#34d399",
+        "render_type": "extrusion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.2759,
+              35.8112
+            ],
+            [
+              -0.27555,
+              35.8112
+            ],
+            [
+              -0.27555,
+              35.81161
+            ],
+            [
+              -0.2759,
+              35.81161
+            ],
+            [
+              -0.2759,
+              35.8112
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "TR200-MEA-SEC1",
+        "name": "Train 200 — Sec.1/2 MEA CO2 Removal & Molecular Sieve Driers",
+        "category": "Liquefaction Process",
+        "train_or_area": "Train 200",
+        "height_m": 28.0,
+        "min_height_m": 0.0,
+        "sheet_ref": "85-X00-1",
+        "color": "#10b981",
+        "render_type": "extrusion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.27535,
+              35.8122
+            ],
+            [
+              -0.275,
+              35.8122
+            ],
+            [
+              -0.275,
+              35.81275
+            ],
+            [
+              -0.27535,
+              35.81275
+            ],
+            [
+              -0.27535,
+              35.8122
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "TR200-MCR-SEC4",
+        "name": "Train 200 — Sec.3/4/5 Propane Chillers & MCR Compression",
+        "category": "Liquefaction Process",
+        "train_or_area": "Train 200",
+        "height_m": 22.0,
+        "min_height_m": 0.0,
+        "sheet_ref": "85-X00-1",
+        "color": "#059669",
+        "render_type": "extrusion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.27535,
+              35.81165
+            ],
+            [
+              -0.275,
+              35.81165
+            ],
+            [
+              -0.275,
+              35.81216
+            ],
+            [
+              -0.27535,
+              35.81216
+            ],
+            [
+              -0.27535,
+              35.81165
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "TR200-MCHE-SEC6",
+        "name": "Train 200 — Sec.6..10 Main Cryogenic Heat Exchanger & Fractionation",
+        "category": "Cryogenic Exchanger",
+        "train_or_area": "Train 200",
+        "height_m": 38.0,
+        "min_height_m": 0.0,
+        "sheet_ref": "85-X00-1",
+        "color": "#34d399",
+        "render_type": "extrusion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.27535,
+              35.8112
+            ],
+            [
+              -0.275,
+              35.8112
+            ],
+            [
+              -0.275,
+              35.81161
+            ],
+            [
+              -0.27535,
+              35.81161
+            ],
+            [
+              -0.27535,
+              35.8112
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "TR100-MEA-SEC1",
+        "name": "Train 100 — Sec.1/2 MEA CO2 Removal & Molecular Sieve Driers",
+        "category": "Liquefaction Process",
+        "train_or_area": "Train 100 (East)",
+        "height_m": 28.0,
+        "min_height_m": 0.0,
+        "sheet_ref": "85-X00-1",
+        "color": "#10b981",
+        "render_type": "extrusion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.2748,
+              35.8122
+            ],
+            [
+              -0.27445,
+              35.8122
+            ],
+            [
+              -0.27445,
+              35.81275
+            ],
+            [
+              -0.2748,
+              35.81275
+            ],
+            [
+              -0.2748,
+              35.8122
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "TR100-MCR-SEC4",
+        "name": "Train 100 — Sec.3/4/5 Propane Chillers & MCR Compression",
+        "category": "Liquefaction Process",
+        "train_or_area": "Train 100 (East)",
+        "height_m": 22.0,
+        "min_height_m": 0.0,
+        "sheet_ref": "85-X00-1",
+        "color": "#059669",
+        "render_type": "extrusion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.2748,
+              35.81165
+            ],
+            [
+              -0.27445,
+              35.81165
+            ],
+            [
+              -0.27445,
+              35.81216
+            ],
+            [
+              -0.2748,
+              35.81216
+            ],
+            [
+              -0.2748,
+              35.81165
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "TR100-MCHE-SEC6",
+        "name": "Train 100 — Sec.6..10 Main Cryogenic Heat Exchanger & Fractionation",
+        "category": "Cryogenic Exchanger",
+        "train_or_area": "Train 100 (East)",
+        "height_m": 38.0,
+        "min_height_m": 0.0,
+        "sheet_ref": "85-X00-1",
+        "color": "#34d399",
+        "render_type": "extrusion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.2748,
+              35.8112
+            ],
+            [
+              -0.27445,
+              35.8112
+            ],
+            [
+              -0.27445,
+              35.81161
+            ],
+            [
+              -0.2748,
+              35.81161
+            ],
+            [
+              -0.2748,
+              35.8112
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "X05-K-01.20",
+        "name": "MCR High-Stage Compressor & Steam Turbine Drive (Train 400)",
+        "category": "Sub-Unit Equipment",
+        "train_or_area": "Train 400 — Sec.5",
+        "height_m": 16.0,
+        "min_height_m": 0.0,
+        "sheet_ref": "85-X00-1",
+        "color": "#a7f3d0",
+        "render_type": "point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.27627,
+          35.81192
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "X01-E-01",
+        "name": "MEA CO2 Absorber Column (Train 300)",
+        "category": "Sub-Unit Equipment",
+        "train_or_area": "Train 300 — Sec.1",
+        "height_m": 32.0,
+        "min_height_m": 0.0,
+        "sheet_ref": "85-X00-1",
+        "color": "#a7f3d0",
+        "render_type": "point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.27572,
+          35.81248
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "7X0-ONSITE-BOILERS",
+        "name": "On-Site Process Steam Boilers (Trains 100–600 Auxiliary Steam)",
+        "category": "Steam Generation",
+        "train_or_area": "Area 7X0 — South Train Row",
+        "height_m": 26.0,
+        "min_height_m": 0.0,
+        "sheet_ref": "30-7X0-1",
+        "color": "#f59e0b",
+        "render_type": "extrusion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.27755,
+              35.81065
+            ],
+            [
+              -0.27445,
+              35.81065
+            ],
+            [
+              -0.27445,
+              35.81095
+            ],
+            [
+              -0.27755,
+              35.81095
+            ],
+            [
+              -0.27755,
+              35.81065
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "710-D-326..720-D-323",
+        "name": "MHI Central Steam Generation Boilers (710-D-326, 760-D-325, 740-D-324, 720-D-323)",
+        "category": "Steam Generation",
+        "train_or_area": "Area 700 — MHI Boilers",
+        "height_m": 36.1,
+        "min_height_m": 0.0,
+        "sheet_ref": "30-700-1",
+        "color": "#ea580c",
+        "render_type": "extrusion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.27755,
+              35.80995
+            ],
+            [
+              -0.27625,
+              35.80995
+            ],
+            [
+              -0.27625,
+              35.81042
+            ],
+            [
+              -0.27755,
+              35.81042
+            ],
+            [
+              -0.27755,
+              35.80995
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "30-050-1-FRESHWATER",
+        "name": "Fresh Water Area, Condensate Tank 706-G-101 & Deluge Tank 020-I-001",
+        "category": "Utilities — Fresh Water",
+        "train_or_area": "Area 050 — Fresh Water",
+        "height_m": 15.5,
+        "min_height_m": 0.0,
+        "sheet_ref": "30-050-1",
+        "color": "#3b82f6",
+        "render_type": "extrusion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.2761,
+              35.80995
+            ],
+            [
+              -0.27505,
+              35.80995
+            ],
+            [
+              -0.27505,
+              35.81042
+            ],
+            [
+              -0.2761,
+              35.81042
+            ],
+            [
+              -0.2761,
+              35.80995
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "30-060-1-POWER",
+        "name": "Power Generation, Desalination Units & Substation No.5 (012-I-721)",
+        "category": "Utilities — Power & Desal",
+        "train_or_area": "Area 060 — Power Generation",
+        "height_m": 24.0,
+        "min_height_m": 0.0,
+        "sheet_ref": "30-060-1",
+        "color": "#8b5cf6",
+        "render_type": "extrusion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.2742,
+              35.81135
+            ],
+            [
+              -0.27315,
+              35.81135
+            ],
+            [
+              -0.27315,
+              35.81245
+            ],
+            [
+              -0.2742,
+              35.81245
+            ],
+            [
+              -0.2742,
+              35.81135
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "061-D-324",
+        "name": "Power Generation Boiler & Upper Drum 061-D-324",
+        "category": "Sub-Unit Equipment",
+        "train_or_area": "Area 060 — Power Generation",
+        "height_m": 28.0,
+        "min_height_m": 0.0,
+        "sheet_ref": "30-060-1",
+        "color": "#c4b5fd",
+        "render_type": "point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.27368,
+          35.81215
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "CCR-ADMIN-GL1Z",
+        "name": "GL1Z Central Control Room, Lab & Admin Complex",
+        "category": "Control & Admin",
+        "train_or_area": "Central Control Zone",
+        "height_m": 12.0,
+        "min_height_m": 0.0,
+        "sheet_ref": "30-1",
+        "color": "#64748b",
+        "render_type": "extrusion"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.2743,
+              35.81045
+            ],
+            [
+              -0.27315,
+              35.81045
+            ],
+            [
+              -0.27315,
+              35.81115
+            ],
+            [
+              -0.2743,
+              35.81115
+            ],
+            [
+              -0.2743,
+              35.81045
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "MAINT-WAREHOUSE-SOUTH",
+        "name": "Central Maintenance Workshops, Warehouse & Canteen",
+        "category": "Support & Maintenance",
+        "train_or_area": "South Utility & Admin Zone",
+        "height_m": 10.5,
+        "min_height_m": 0.0,
+        "sheet_ref": "30-1",
+        "color": "#475569",
+        "render_type": "extrusion",
+        "coordinate_quality": "clipped_to_GL1Z_boundary",
+        "location_basis": "Supplied overlay-aligned footprint clipped to GL1Z-BOUNDARY; approximate, not survey-grade."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.2762,
+              35.80875
+            ],
+            [
+              -0.274413,
+              35.80875
+            ],
+            [
+              -0.273,
+              35.808838
+            ],
+            [
+              -0.273,
+              35.80965
+            ],
+            [
+              -0.2762,
+              35.80965
+            ],
+            [
+              -0.2762,
+              35.80875
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "PR-NORTH-MAIN",
+        "name": "North Process & Cryogenic Transfer Pipe Rack (Trains 100–600 Header)",
+        "category": "Pipe Rack Corridor",
+        "train_or_area": "Main North Pipe Rack",
+        "height_m": 9.2,
+        "min_height_m": 5.5,
+        "sheet_ref": "30-1 / 30-820-1",
+        "color": "#eab308",
+        "render_type": "piperack"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.2777,
+              35.81282
+            ],
+            [
+              -0.27435,
+              35.81282
+            ],
+            [
+              -0.27435,
+              35.81296
+            ],
+            [
+              -0.2777,
+              35.81296
+            ],
+            [
+              -0.2777,
+              35.81282
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "PR-SOUTH-STEAM",
+        "name": "South Steam, Fuel Gas & Utility Pipe Rack Corridor",
+        "category": "Pipe Rack Corridor",
+        "train_or_area": "Main South Pipe Rack",
+        "height_m": 8.5,
+        "min_height_m": 5.0,
+        "sheet_ref": "30-7X0-1 / 30-050-1",
+        "color": "#eab308",
+        "render_type": "piperack"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.2777,
+              35.811
+            ],
+            [
+              -0.27435,
+              35.811
+            ],
+            [
+              -0.27435,
+              35.81113
+            ],
+            [
+              -0.2777,
+              35.81113
+            ],
+            [
+              -0.2777,
+              35.811
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "PR-LNG-LOADING-LINE",
+        "name": "36-inch Cryogenic LNG Loading & Boil-Off Gas Pipeway to Jetty",
+        "category": "Pipe Rack Corridor",
+        "train_or_area": "Area 810/820 Cryogenic Corridor",
+        "height_m": 7.8,
+        "min_height_m": 4.2,
+        "sheet_ref": "30-810-2 / 30-820-1",
+        "color": "#facc15",
+        "render_type": "piperack"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.27555,
+              35.81382
+            ],
+            [
+              -0.27542,
+              35.81382
+            ],
+            [
+              -0.27452,
+              35.81685
+            ],
+            [
+              -0.27495,
+              35.81755
+            ],
+            [
+              -0.27508,
+              35.81748
+            ],
+            [
+              -0.27465,
+              35.81682
+            ],
+            [
+              -0.27555,
+              35.81382
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "PR-TANK-HEADER",
+        "name": "LNG Storage Tank Farm Rundown & Suction Sleeper Pipe Rack",
+        "category": "Pipe Rack Corridor",
+        "train_or_area": "Area 810 — LNG Tank Farm",
+        "height_m": 6.5,
+        "min_height_m": 3.2,
+        "sheet_ref": "30-820-1",
+        "color": "#eab308",
+        "render_type": "piperack"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.2776,
+              35.81392
+            ],
+            [
+              -0.27445,
+              35.81392
+            ],
+            [
+              -0.27445,
+              35.81404
+            ],
+            [
+              -0.2776,
+              35.81404
+            ],
+            [
+              -0.2776,
+              35.81392
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.27739,
+          35.810185
+        ]
+      },
+      "properties": {
+        "asset_id": "710-D-326",
+        "name": "MHI Steam Generation Boiler 710-D-326",
+        "category": "steam_generation_equipment",
+        "train_or_area": "Area 700 — MHI Boilers",
+        "height_m": 36.1,
+        "min_height_m": 0.0,
+        "sheet_ref": "30-700-1",
+        "color": "#E67E22",
+        "render_type": "point",
+        "coordinate_quality": "approximate_digitized",
+        "location_basis": "Relative position digitized from plot-plan arrangement; not survey-grade",
+        "tag_status": "verified"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.27706,
+          35.810185
+        ]
+      },
+      "properties": {
+        "asset_id": "760-D-325",
+        "name": "MHI Steam Generation Boiler 760-D-325",
+        "category": "steam_generation_equipment",
+        "train_or_area": "Area 700 — MHI Boilers",
+        "height_m": 36.1,
+        "min_height_m": 0.0,
+        "sheet_ref": "30-700-1",
+        "color": "#E67E22",
+        "render_type": "point",
+        "coordinate_quality": "approximate_digitized",
+        "location_basis": "Relative position digitized from plot-plan arrangement; not survey-grade",
+        "tag_status": "verified"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.27674,
+          35.810185
+        ]
+      },
+      "properties": {
+        "asset_id": "740-D-324",
+        "name": "MHI Steam Generation Boiler 740-D-324",
+        "category": "steam_generation_equipment",
+        "train_or_area": "Area 700 — MHI Boilers",
+        "height_m": 36.1,
+        "min_height_m": 0.0,
+        "sheet_ref": "30-700-1",
+        "color": "#E67E22",
+        "render_type": "point",
+        "coordinate_quality": "approximate_digitized",
+        "location_basis": "Relative position digitized from plot-plan arrangement; not survey-grade",
+        "tag_status": "verified"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.27641,
+          35.810185
+        ]
+      },
+      "properties": {
+        "asset_id": "720-D-323",
+        "name": "MHI Steam Generation Boiler 720-D-323",
+        "category": "steam_generation_equipment",
+        "train_or_area": "Area 700 — MHI Boilers",
+        "height_m": 36.1,
+        "min_height_m": 0.0,
+        "sheet_ref": "30-700-1",
+        "color": "#E67E22",
+        "render_type": "point",
+        "coordinate_quality": "approximate_digitized",
+        "location_basis": "Relative position digitized from plot-plan arrangement; not survey-grade",
+        "tag_status": "verified"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.27703,
+          35.8108
+        ]
+      },
+      "properties": {
+        "asset_id": "7X0-BOILER-01",
+        "name": "On-site Steam Generation Boiler 01 (tag not legible)",
+        "category": "steam_generation_equipment",
+        "train_or_area": "Area 7X0 — On-site Steam Generation",
+        "height_m": 26.0,
+        "min_height_m": 0.0,
+        "sheet_ref": "30-7X0-1",
+        "color": "#E67E22",
+        "render_type": "point",
+        "coordinate_quality": "approximate_digitized",
+        "location_basis": "Relative position digitized from plot-plan arrangement; not survey-grade",
+        "tag_status": "tag_not_legible_on_supplied_sheet"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.276,
+          35.8108
+        ]
+      },
+      "properties": {
+        "asset_id": "7X0-BOILER-02",
+        "name": "On-site Steam Generation Boiler 02 (tag not legible)",
+        "category": "steam_generation_equipment",
+        "train_or_area": "Area 7X0 — On-site Steam Generation",
+        "height_m": 26.0,
+        "min_height_m": 0.0,
+        "sheet_ref": "30-7X0-1",
+        "color": "#E67E22",
+        "render_type": "point",
+        "coordinate_quality": "approximate_digitized",
+        "location_basis": "Relative position digitized from plot-plan arrangement; not survey-grade",
+        "tag_status": "tag_not_legible_on_supplied_sheet"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.27497,
+          35.8108
+        ]
+      },
+      "properties": {
+        "asset_id": "7X0-BOILER-03",
+        "name": "On-site Steam Generation Boiler 03 (tag not legible)",
+        "category": "steam_generation_equipment",
+        "train_or_area": "Area 7X0 — On-site Steam Generation",
+        "height_m": 26.0,
+        "min_height_m": 0.0,
+        "sheet_ref": "30-7X0-1",
+        "color": "#E67E22",
+        "render_type": "point",
+        "coordinate_quality": "approximate_digitized",
+        "location_basis": "Relative position digitized from plot-plan arrangement; not survey-grade",
+        "tag_status": "tag_not_legible_on_supplied_sheet"
+      }
+    }
+  ]
+}

@@ -116,7 +116,7 @@ export default defineConfig({
         cleanupOutdatedCaches: true,
         clientsClaim: true,
         skipWaiting: true,
-        globPatterns: ["**/*.{js,css,html,ico,woff,woff2,webp}"],
+        globPatterns: ["**/*.{js,mjs,css,html,ico,woff,woff2,webp}"],
         navigateFallback: "/index.html",
         // Auth must never be fulfilled from a cached application shell.
         navigateFallbackDenylist: [/^\/auth\//],
@@ -174,6 +174,8 @@ export default defineConfig({
           ui: ["@radix-ui/react-dialog", "@radix-ui/react-dropdown-menu", "@radix-ui/react-tooltip"],
           query: ["@tanstack/react-query"],
           charts: ["recharts"],
+          maplibre: ["maplibre-gl"],
+          three: ["three"],
           database: ["./src/data/gnl1z_database.json"],
         },
       },

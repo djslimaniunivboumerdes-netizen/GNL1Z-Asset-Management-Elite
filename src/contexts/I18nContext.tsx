@@ -81,6 +81,7 @@ const DICT: Dict = {
   flow: { en: "Process Flow", fr: "Schéma Procédé" },
   smartFlow: { en: "Smart Flow", fr: "Schéma Intelligent" },
   instruments: { en: "Instrument Finder", fr: "Recherche d'Instruments" },
+  geoNavigation: { en: "Geo Navigation", fr: "Navigation géographique" },
   pidLibrary: { en: "P&ID Library", fr: "Bibliothèque P&ID" },
   testSchedule: { en: "Test Schedule", fr: "Calendrier d'Essais" },
   fastAlerts: { en: "Fast Alerts", fr: "Alertes Rapides" },
