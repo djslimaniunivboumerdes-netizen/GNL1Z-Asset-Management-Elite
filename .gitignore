@@ -35,6 +35,8 @@ test-results
 
 # Local extraction working directories (OCR output can be large)
 pid_work/
+.arena-pdf-review/
+__pycache__/
 
 # Document-migration working files (evidence only — never secrets)
 /document-migration-manifest.json

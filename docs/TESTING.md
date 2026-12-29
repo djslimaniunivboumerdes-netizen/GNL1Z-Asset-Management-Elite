@@ -15,11 +15,11 @@ node scripts/audit-documents.mjs    # static document exposure report (read-only
 
 | Metric | Value |
 |---|---|
-| Test files | 39 |
-| Tests | 326 |
+| Test files | 51 |
+| Tests | 422 |
 | Typecheck | clean (`tsc -b`) |
-| Lint | clean |
-| Build | PWA with 111 precache entries |
+| Lint | 0 errors, 7 existing Fast Refresh warnings |
+| Build | PWA with 115 precache entries |
 
 ## What is covered
 
@@ -30,6 +30,12 @@ node scripts/audit-documents.mjs    # static document exposure report (read-only
 | Unit conversion | `units.test.ts` |
 | ISA instrument tag interpretation | `instrumentTags.test.ts` |
 | Instrument ↔ drawing placement, provenance of every specification, stated gaps | `instrumentLocation.test.ts` |
+| The eight instrument traceability cases and the rules that must never break | `instrumentTraceability.test.ts` |
+| Drawing provenance from both the instrument and the P&ID viewer | `drawingProvenance.test.tsx` |
+| Assistant instrument answers: sources, gaps, no exact-sheet claim, no leak | `assistantInstrument.test.ts`, `aiAgentEndpoint.test.ts` |
+| Classification parity between the migration script and the app | `documentClassParity.test.ts` |
+| Coordinate parsing, bounds, shared map views, external links and tile CSP | `geoNavigation.test.ts` |
+| Local GeoJSON validation, WGS 84 bounds, feature caps and unsupported CRS rejection | `surveyGeoJson.test.ts` |
 | Equipment register integrity | `equipmentData.test.ts` |
 | Reliability KPIs (MTBF/MTTR/availability) | `reliability.test.ts` |
 | Assistant knowledge, citations, verified/unverified split | `assistantKnowledge.test.ts`, `aiAgentEndpoint.test.ts` |
@@ -45,7 +51,41 @@ node scripts/audit-documents.mjs    # static document exposure report (read-only
 `pidConnections.test.tsx`, `instruments.test.tsx` (card drawings, Locate dialog,
 `?unit=NN`, "has a drawing" filter), `alertWorkflow.test.tsx`,
 `equipmentDetail.test.tsx`, plus page-level coverage of loading, empty and error
-states.
+states. `geoNavigationPage.test.tsx` mocks MapLibre to check the full-screen
+route, offline CAD default, 55-feature asset source and 3D layers, tag search,
+measurement boundary checks, and locally stored walkdown pins with export
+controls.
+
+### Geographic navigation (manual browser procedure)
+
+Unit tests cover the offline CAD startup, asset schema/scope, layer setup,
+measurement, local pins, and optional raster templates. Actual browser rendering
+of MapLibre/WebGL is not verified in this headless stack. With the app running:
+
+1. Open `/geo` on a phone and desktop. Confirm the map fills the screen without
+   the app sidebar/header or stacked disclaimer cards. Keep the display's
+   approximate-coordinate notice in view.
+2. With the network disconnected, confirm the local CAD grid, 3D asset
+   footprints, point assets, labels, boundary, and MapLibre controls render.
+   Treat all coordinates as approximate, not survey-grade.
+3. Search an asset tag such as `810-I-901`; use Measure and Drop Pin inside the
+   land boundary. Confirm outside measurements/pins are rejected. Save a pin,
+   reload, and check that it remains local to the browser.
+4. Open Punch List and export both CSV and GeoJSON. Confirm the exported rows
+   contain pin name, notes, priority, nearest asset ID, coordinates, and time.
+5. Use Copy Direct Link for a selected asset. If browser clipboard access is
+   denied or the page is on plain HTTP, confirm the selectable-link fallback
+   remains usable.
+6. If online, select Satellite and OSM separately; confirm attribution appears
+   and returning to CAD removes the remote tile source. Do not expect these
+   optional layers to work offline.
+7. Review `MAINT-WAREHOUSE-SOUTH` and confirm its clip is marked in its quality
+   and basis properties. Do not interpret containment validation as survey
+   verification. Confirm the land polygon itself remains unchanged.
+
+Only Satellite and OSM require internet access. The default CAD grid and
+facility GeoJSON are local. No geocoder, browser geolocation, or survey-grade
+facility GIS layer is used.
 
 ### Guard tests (regression nets, not feature tests)
 ### Staging (Supabase, `nwcpfsqsdjezkwkhxrqx`)
@@ -201,9 +241,24 @@ created on staging only, `mailer_autoconfirm` is on there so no mailbox is
 needed. Set a password in the dashboard (Authentication → Users → … → Reset /
 send password) or create your own; role is on `public.profiles.role_key`.
 
-To delete them when you are finished:
+**These were removed on 2026-10-30** together with the two `maintenance_logs`
+and two `engineering_documents` fixtures they had created. Staging currently
+holds 0 users. Recreate them with the SQL in
+`supabase/migrations/20261030000003_two_tier_access_model.sql` (the seed
+block), or insert by hand, then re-run the probes. The `audit_log` was kept —
+do not truncate it to "clean up"; it is the evidence the probes happened.
 
-```sql
-delete from public.profiles where email like '%.staging@gnl1z.test';
-delete from auth.users       where email like '%.staging@gnl1z.test';
-```
+Manual staging run for the instrument work (no browser automation available):
+
+1. Start the preview (`npx vite --host 0.0.0.0 --port 8081`).
+2. Open `/instruments?q=LIC101204` → the card lists `85-X01-…` chips; press
+   **Locate** → drawings, equipment, piping, specifications with sources, and
+   the three gaps.
+3. Open `/instruments?unit=06` → 81 instruments across trains 1/2/3/5/6, every
+   chip a unit-06 drawing.
+4. Toggle **Has a drawing** → the count drops by exactly 31.
+5. Open a drawing from `/pids?file=…` → the provenance block (revision "not
+   recorded", checksum, extraction, verification) and the "instruments of unit
+   NN" link, which returns to step 3.
+6. Ask Expert AI "where is LIC101204?" → a reference-mode answer that offers
+   the drawings as a unit-level lead and states what it cannot tell you.

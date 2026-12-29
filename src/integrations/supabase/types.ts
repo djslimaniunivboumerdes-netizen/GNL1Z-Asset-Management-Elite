@@ -4,6 +4,104 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export interface Database {
   public: {
     Tables: {
+      facility_assets: {
+        Row: {
+          asset_id: string;
+          name: string;
+          category: string;
+          sheet_ref: string;
+          height_m: number | null;
+          height_source: string;
+          capacity_value: number | null;
+          capacity_unit: string | null;
+          service_description: string | null;
+          dimensions: Json;
+          geometry: Json | null;
+          geometry_source: string | null;
+          source_properties: Json;
+          integrity_status: string;
+          integrity_notes: string;
+          user_metadata: Json;
+          created_at: string;
+          updated_at: string;
+          updated_by: string | null;
+        };
+        Insert: {
+          asset_id: string;
+          name: string;
+          category: string;
+          sheet_ref?: string;
+          height_m?: number | null;
+          height_source?: string;
+          capacity_value?: number | null;
+          capacity_unit?: string | null;
+          service_description?: string | null;
+          dimensions?: Json;
+          geometry?: Json | null;
+          geometry_source?: string | null;
+          source_properties?: Json;
+          integrity_status?: string;
+          integrity_notes?: string;
+          user_metadata?: Json;
+          created_at?: string;
+          updated_at?: string;
+          updated_by?: string | null;
+        };
+        Update: {
+          asset_id?: string;
+          name?: string;
+          category?: string;
+          sheet_ref?: string;
+          height_m?: number | null;
+          height_source?: string;
+          capacity_value?: number | null;
+          capacity_unit?: string | null;
+          service_description?: string | null;
+          dimensions?: Json;
+          geometry?: Json | null;
+          geometry_source?: string | null;
+          source_properties?: Json;
+          integrity_status?: string;
+          integrity_notes?: string;
+          user_metadata?: Json;
+          created_at?: string;
+          updated_at?: string;
+          updated_by?: string | null;
+        };
+        Relationships: [];
+      };
+
+      facility_inspection_notes: {
+        Row: {
+          id: string;
+          asset_id: string;
+          note: string;
+          inspection_date: string | null;
+          integrity_status: string | null;
+          created_by: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          asset_id: string;
+          note: string;
+          inspection_date?: string | null;
+          integrity_status?: string | null;
+          created_by?: string;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          asset_id?: string;
+          note?: string;
+          inspection_date?: string | null;
+          integrity_status?: string | null;
+          created_by?: string;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+
       equipment: {
         Row: {
           id: string;
